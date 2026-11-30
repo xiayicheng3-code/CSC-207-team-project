@@ -36,3 +36,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Local account data and Maven download cache
+/data/
+/.m2/
