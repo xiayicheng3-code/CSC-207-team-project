@@ -88,7 +88,18 @@ public final class CommentsView extends JPanel {
         abstractText.setFont(getFont());
         abstractText.setRows(3);
         abstractText.setAlignmentX(LEFT_ALIGNMENT);
-        header.add(abstractText);
+        JScrollPane abstractScroll = new JScrollPane(abstractText,
+                ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        abstractScroll.setName("comments.abstractScroll");
+        abstractScroll.setAlignmentX(LEFT_ALIGNMENT);
+        abstractScroll.setPreferredSize(new Dimension(720, 64));
+        abstractScroll.setMaximumSize(new Dimension(Integer.MAX_VALUE, 64));
+        abstractScroll.setMinimumSize(new Dimension(0, 64));
+        abstractScroll.setBorder(BorderFactory.createEmptyBorder());
+        abstractScroll.getViewport().setOpaque(false);
+        abstractScroll.setOpaque(false);
+        header.add(abstractScroll);
         JPanel mode = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         mode.setAlignmentX(LEFT_ALIGNMENT);
         mode.add(new JLabel("View:  "));
@@ -224,6 +235,62 @@ public final class CommentsView extends JPanel {
         privacy.setText(currentVisibility == CommentVisibility.PRIVATE
                 ? "Only you can see notes in this view."
                 : "All signed-in accounts on this computer can read this view.");
+    }
+
+    /**
+     * Opens a paper supplied by another screen. Call on Swing's event thread.
+     * A cancelled context change leaves the paper choices, selection, and draft untouched.
+     */
+    public boolean openPaper(PaperDetails paper) {
+        if (currentUser.isBlank() || paper == null) { return false; }
+        boolean samePaper = currentPaper != null && currentPaper.getId().equals(paper.getId());
+        if (!samePaper && !discardDraft()) { return false; }
+
+        updating = true;
+        try {
+            int existing = -1;
+            for (int index = 0; index < papers.getItemCount(); index++) {
+                if (papers.getItemAt(index).getId().equals(paper.getId())) {
+                    existing = index;
+                    break;
+                }
+            }
+            if (existing >= 0) {
+                papers.removeItemAt(existing);
+                papers.insertItemAt(paper, existing);
+            }
+            else { papers.addItem(paper); }
+            papers.setSelectedItem(paper);
+            currentPaper = paper;
+        }
+        finally { updating = false; }
+        updatePaperDescription();
+        if (!samePaper) {
+            model.clear();
+            load();
+        }
+        updateControls();
+        return true;
+    }
+
+    /** Clears session-specific paper navigation and drafts without requesting confirmation. */
+    public void clearPaperChoices() {
+        if (!SwingUtilities.isEventDispatchThread()) {
+            SwingUtilities.invokeLater(this::clearPaperChoices);
+            return;
+        }
+        updating = true;
+        try {
+            papers.removeAllItems();
+            currentPaper = null;
+            visibility.setSelectedItem(CommentVisibility.PRIVATE);
+            currentVisibility = CommentVisibility.PRIVATE;
+        }
+        finally { updating = false; }
+        model.clear();
+        updatePaperDescription();
+        updatePrivacyDescription();
+        updateControls();
     }
 
     /** Called on login/logout so no previous user's list or draft remains on screen. */

@@ -42,6 +42,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * Java Swing View for searching academic papers across multiple biomedical/preprint sources.
@@ -55,6 +56,7 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
     private final SearchPaperViewModel viewModel;
     private SearchPaperController controller;
     private boolean asyncExecution = true;
+    private Consumer<PaperEntry> commentsNavigator;
 
     private final JTextField queryField = new JTextField(26);
     private final JSpinner maxCountSpinner = new JSpinner(new SpinnerNumberModel(10, 1, 100, 1));
@@ -75,6 +77,7 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
     private final JTextArea detailAbstractArea = createReadOnlyArea(10, false);
     private final JButton openLinkButton = new JButton(SearchPaperViewModel.OPEN_LINK_BUTTON_LABEL);
     private final JButton copyLinkButton = new JButton("Copy Link");
+    private final JButton commentsButton = new JButton("Comments");
 
     private List<PaperEntry> allCurrentResults = new ArrayList<>();
     private boolean updatingGeneCombo = false;
@@ -104,7 +107,22 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         this.asyncExecution = asyncExecution;
     }
 
+    /** Optional workspace navigation; the search view does not depend on the comments feature. */
+    public void setCommentsNavigator(Consumer<PaperEntry> commentsNavigator) {
+        this.commentsNavigator = commentsNavigator;
+        commentsButton.setVisible(commentsNavigator != null);
+        updateCommentsButton();
+    }
+
     private void initComponents() {
+        setName("search.panel");
+        queryField.setName("search.query");
+        maxCountSpinner.setName("search.maxCount");
+        searchButton.setName("search.button");
+        resultsTable.setName("search.table");
+        commentsButton.setName("search.comments");
+        geneFilterCombo.setName("search.genes");
+        statusLabel.setName("search.status");
         setLayout(new BorderLayout(12, 12));
         setBorder(new EmptyBorder(14, 16, 14, 16));
         setPreferredSize(new Dimension(1020, 660));
@@ -129,6 +147,12 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
 
         openLinkButton.addActionListener(e -> openSelectedPaperLink());
         copyLinkButton.addActionListener(e -> copySelectedPaperLink());
+        commentsButton.addActionListener(e -> {
+            PaperEntry entry = tableModel.getEntryAt(resultsTable.getSelectedRow());
+            if (commentsNavigator != null && entry != null && !entry.getLink().isBlank()) {
+                commentsNavigator.accept(entry);
+            }
+        });
     }
 
     private JPanel buildTopPanel() {
@@ -218,8 +242,11 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         openLinkButton.setEnabled(false);
         copyLinkButton.setEnabled(false);
+        commentsButton.setEnabled(false);
+        commentsButton.setVisible(false);
         actionRow.add(openLinkButton);
         actionRow.add(copyLinkButton);
+        actionRow.add(commentsButton);
 
         detailPanel.add(metadataBox, BorderLayout.NORTH);
         detailPanel.add(abstractScroll, BorderLayout.CENTER);
@@ -403,6 +430,12 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         boolean hasLink = !entry.getLink().isEmpty();
         openLinkButton.setEnabled(hasLink);
         copyLinkButton.setEnabled(hasLink);
+        updateCommentsButton();
+    }
+
+    private void updateCommentsButton() {
+        PaperEntry entry = tableModel.getEntryAt(resultsTable.getSelectedRow());
+        commentsButton.setEnabled(commentsNavigator != null && entry != null && !entry.getLink().isBlank());
     }
 
     private void clearDetailPane() {
@@ -415,6 +448,7 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         detailAbstractArea.setText("");
         openLinkButton.setEnabled(false);
         copyLinkButton.setEnabled(false);
+        commentsButton.setEnabled(false);
     }
 
     private void openSelectedPaperLink() {

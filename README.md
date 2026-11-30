@@ -16,7 +16,27 @@ User stories:
 1. As a bioinformatics student, I want to know how many research papers is about both gene A and gene B, so that I can plan my research.
 2. As a bioinformatics student, I want to keep track of papers I had read and sort their relationship based on gene segments mentioned.
 
-## Account demo — William Chen
+## Local team integration — November 30
+
+Run `app.TeamIntegrationMain` to use the shared login session, the team's paper
+search screen, and comments on actual search results. Select a search result and
+click **Comments**. The result's URL identifies its comments; its title and abstract
+are passed directly to the comments screen. Saved-paper library navigation is not
+connected yet.
+
+The gene graph now has an adapter for the team's `Gene` and `GeneInteraction`
+entities. This entry point starts with empty account-specific collections: gene
+management and relationship storage still need to supply their records. No sample
+relationships are inserted. `AccountDemoMain` remains available for the original
+fictional graph demonstration.
+
+Open this folder as a Maven project with Java 11 or newer. The integration folder
+has its own local `data/` directory, so create a test account on its first run.
+See [the step-by-step local integration guide](docs/local-integration.md) for
+setup, what is connected, and the next integration boundaries. Run `mvn test`
+to check both the team's existing tests and William's tests together.
+
+## Original account demo — William Chen
 
 A standalone Java Swing account demo implements signup, login, and logout, adapted
 from the course's Clean Architecture login example. Accounts are saved locally

@@ -4,6 +4,7 @@ import data_access.FileUserDataAccessObject;
 import entity.UserFactory;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.logged_in.LoggedInViewModel;
+import interface_adapter.comments.PaperDetails;
 import interface_adapter.login.*;
 import interface_adapter.logout.*;
 import interface_adapter.signup.*;
@@ -18,6 +19,7 @@ import use_case.visualize_genes.GeneGraphDataAccessInterface;
 import view.*;
 import javax.swing.*;
 import java.awt.*;
+import java.util.function.Supplier;
 
 /** Wires the account use cases, following the course AppBuilder example. */
 public final class AccountAppBuilder {
@@ -41,6 +43,14 @@ public final class AccountAppBuilder {
     public AccountAppBuilder(FileUserDataAccessObject users, PasswordService passwords,
                              CommentDataAccessInterface comments, GeneGraphDataAccessInterface graphSource,
                              GeneGraphCacheInterface graphCache, RelatedPapersNavigator relatedPapersNavigator) {
+        this(users, passwords, comments, graphSource, graphCache, relatedPapersNavigator, null);
+    }
+
+    /** A fresh search module per session keeps pending results out of the next user's workspace. */
+    public AccountAppBuilder(FileUserDataAccessObject users, PasswordService passwords,
+                             CommentDataAccessInterface comments, GeneGraphDataAccessInterface graphSource,
+                             GeneGraphCacheInterface graphCache, RelatedPapersNavigator relatedPapersNavigator,
+                             Supplier<SearchPaperView> searchFactory) {
         ViewManagerModel navigation = new ViewManagerModel();
         new ViewManager(screens, (CardLayout) screens.getLayout(), navigation);
         LoginViewModel loginModel = new LoginViewModel();
@@ -57,26 +67,45 @@ public final class AccountAppBuilder {
         });
         SignupView signup = new SignupView(signupModel);
         CommentsView commentsView = comments == null ? null : CommentsModule.create(
-                comments, users::getCurrentUsername, CommentsModule.demoPapers(), null);
+                comments, users::getCurrentUsername,
+                searchFactory == null ? CommentsModule.demoPapers() : java.util.List.of(), null);
         LoggedInView signedIn;
-        if (graphSource != null && commentsView != null) {
-            GeneGraphView graphView = GeneGraphModule.create(graphSource, graphCache,
+        if (commentsView != null && (graphSource != null || searchFactory != null)) {
+            GeneGraphView graphView = graphSource == null ? null : GeneGraphModule.create(graphSource, graphCache,
                     users::getCurrentUsername, relatedPapersNavigator);
             JTabbedPane workspace = new JTabbedPane();
             workspace.setName("workspace.tabs");
+            if (searchFactory != null) { workspace.addTab("Search papers", new JPanel()); }
             workspace.addTab("Paper comments", commentsView);
-            workspace.addTab("Gene graph", graphView);
+            if (graphView != null) { workspace.addTab("Gene graph", graphView); }
             signedIn = new LoggedInView(signedInModel, workspace, username -> {
+                if (searchFactory != null) {
+                    commentsView.clearPaperChoices();
+                    if (username == null || username.isBlank()) {
+                        workspace.setComponentAt(0, new JPanel());
+                    }
+                    else {
+                        SearchPaperView search = searchFactory.get();
+                        search.setCommentsNavigator(paper -> {
+                            if (!username.equals(users.getCurrentUsername())) { return; }
+                            // Match the current team library's URL identity; do not key comments by title.
+                            PaperDetails details = new PaperDetails(paper.getLink(), paper.getTitle(),
+                                    paper.getPaperAbstract());
+                            if (commentsView.openPaper(details)) { workspace.setSelectedComponent(commentsView); }
+                        });
+                        workspace.setComponentAt(0, search);
+                    }
+                }
                 workspace.setSelectedIndex(0);
                 commentsView.sessionChanged(username);
-                graphView.sessionChanged(username);
+                if (graphView != null) { graphView.sessionChanged(username); }
             });
             LoggedInView workspaceView = signedIn;
             workspace.addChangeListener(event -> {
-                boolean graphSelected = workspace.getSelectedComponent() == graphView;
+                boolean graphSelected = graphView != null && workspace.getSelectedComponent() == graphView;
                 // Finish notifying the old tab UI before replacing its event listeners.
                 SwingUtilities.invokeLater(() -> workspaceView.setGraphTheme(
-                        workspace.getSelectedComponent() == graphView));
+                        graphView != null && workspace.getSelectedComponent() == graphView));
                 if (graphSelected) { graphView.activate(); }
             });
         }
@@ -98,7 +127,8 @@ public final class AccountAppBuilder {
         screens.add(login, LoginViewModel.VIEW_NAME);
         screens.add(signup, SignupViewModel.VIEW_NAME);
         screens.add(signedIn, LoggedInViewModel.VIEW_NAME);
-        screens.setPreferredSize(comments == null ? new Dimension(620, 480) : new Dimension(850, 790));
+        screens.setPreferredSize(searchFactory != null ? new Dimension(1120, 820)
+                : comments == null ? new Dimension(620, 480) : new Dimension(850, 790));
         navigation.setState(LoginViewModel.VIEW_NAME);
         navigation.notifyViewChanged();
     }
