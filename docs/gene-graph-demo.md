@@ -2,8 +2,8 @@
 
 User story **3.7** lets a researcher explore genes and their recorded relationships.
 The walkthrough uses the fictional network in `AccountDemoMain`. The
-[integration guide](local-integration.md) describes how `TeamIntegrationMain`
-reads the team's gene entities and what the gene-management screen still needs to supply.
+[integration guide](local-integration.md) describes how to record your own genes and
+relationships in **Manage genes** and see them in the integrated app's graph.
 
 ## Open it for the meeting
 

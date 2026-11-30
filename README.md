@@ -16,10 +16,10 @@ Run `mvn test` from the project root for the automated tests. The tests use temp
 | --- | --- |
 | Account and comments | Sign up, log in, and log out. Add, read, edit, or delete a note on a paper. Only its author can change it. Private and shared comments have separate views. |
 | Paper search | Look up papers through arXiv and Europe PMC, adjust the result count, filter by gene, view details, open the paper, or copy its link. |
-| Gene graph | Select a gene to inspect its connections, including direction and relationship labels. In the integrated app the collection starts empty. Run `app.AccountDemoMain` for a six-gene fictional example with an isolated gene and a populated graph. |
-| Still to integrate | A persistent saved-paper library, gene and relationship editing, gene-to-paper navigation, and PDF management. |
+| Gene management and graph | In **Manage genes**, add two genes, select them, and give their relationship a name. Choose a direction if needed and save. In **Gene graph**, click **Refresh** and select a gene to inspect the connection. Each account has its own collection for the current app run. |
+| Still to integrate | A persistent saved-paper library, editing and removing gene records, gene-to-paper navigation, and PDF management. |
 
-In the fictional graph demo, selecting Gene A highlights its neighbors and shows each relationship. Gene F stays visible even though it has no connections.
+Run `app.AccountDemoMain` to explore the fictional six-gene demo. Selecting Gene A highlights its neighbors and shows each relationship. Gene F stays visible even though it has no connections.
 
 | Open the graph | Select Gene A |
 | --- | --- |

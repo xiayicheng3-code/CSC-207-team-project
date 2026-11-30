@@ -131,7 +131,7 @@ These roles reflect contributions on this branch and the division discussed by t
 | --- | --- | --- |
 | Yicheng Xia | Find papers about a gene and inspect a result (1.1–1.3). | Search and details are available in the signed-in workspace. |
 | Yixin Xu | Keep a personal reading list and find saved papers by gene (2.1–2.5). | Save and remove components exist. The persistent library, tagging, and library screen still need to be connected. |
-| Haixin Wang | Collect genes and maintain relationships between them (3.1–3.6). | Gene and interaction records and an in-memory gene collection exist. The editing screen, stored relationships, and genome-browser action are pending. |
+| Haixin Wang | Collect genes and maintain relationships between them (3.1–3.6). | Both of Haixin's in-memory DAOs serve the management screen and graph. Users can add genes and record directed or undirected relationships. Removal, relationship editing, and the genome-browser action remain pending. |
 | Tony Shi | Attach a PDF to a paper and retrieve it later (4.1–4.4). | PDF entity and workflow plan exist. Upload, attach, open, and delete are pending. |
 | William Chen | Keep notes on papers under an account (5.1–5.4, 6.1–6.3) and explore recorded gene relationships (3.7). | Accounts and comments work on search results. The graph displays supplied records. The interactive demo has fictional records. |
 
@@ -143,9 +143,9 @@ These roles reflect contributions on this branch and the division discussed by t
 
 ### A researcher explores a gene
 
-1. Sign in and open **Gene graph**. A saved gene appears even if it has no connections. An empty collection shows an empty graph.
-2. Select a gene to see each recorded relationship and its other endpoint. An arrow shows direction. Different labels between the same pair remain separate.
-3. Refresh after the collection changes. If loading fails, the app offers the last saved graph for that account when available and labels it as potentially out of date.
+1. Sign in and use **Manage genes** to add two genes. Select them as the left and right endpoints, name the relationship, choose whether it is directed, and save it.
+2. Open **Gene graph**, click **Refresh**, and select a gene. The details show the relationship label and both endpoints. An arrow points from the gene chosen as the left endpoint to the one chosen as the right endpoint. Different labels between the same pair remain separate.
+3. Switch accounts to see a separate collection. Returning to the first account during the same app run restores its records. Restarting clears the gene and relationship stores. A saved graph snapshot can be shown if a source read fails.
 
 ## APIs and storage
 

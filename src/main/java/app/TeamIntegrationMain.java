@@ -4,42 +4,33 @@ import data_access.FileCommentDataAccessObject;
 import data_access.FileGeneGraphCache;
 import data_access.FileUserDataAccessObject;
 import data_access.GeneDataAccessObject;
+import data_access.GeneInteractionDataAccessObject;
 import data_access.Pbkdf2PasswordService;
 import data_access.TeamGeneGraphDataAccessObject;
 import use_case.AccountStorageException;
 import use_case.comments.CommentStorageException;
+import use_case.gene.GeneManagementInteractor;
+import view.GeneManagementView;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import java.nio.file.Path;
-import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
-/** Local integration entry point: shared account session, team search, comments, and gene adapter. */
+/** Connects paper search, comments, gene management, and the graph to the account workspace. */
 public final class TeamIntegrationMain {
     private TeamIntegrationMain() { }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             try {
-                FileUserDataAccessObject users = new FileUserDataAccessObject(Path.of(
-                        System.getProperty("csc207.accounts.file", "data/accounts.properties")));
-                FileCommentDataAccessObject comments = new FileCommentDataAccessObject(Path.of(
-                        System.getProperty("csc207.comments.file", "data/comments.json")));
-
-                // Keep separate account collections until the teammate's gene-management assembly is ready.
-                // The current team DAO is in memory; no records or relationships are invented here.
-                Map<String, GeneDataAccessObject> genesByUser = new ConcurrentHashMap<>();
-                TeamGeneGraphDataAccessObject graph = new TeamGeneGraphDataAccessObject(
-                        username -> genesByUser.computeIfAbsent(username,
-                                ignored -> new GeneDataAccessObject()).getAllGenes(),
-                        username -> List.of());
-                FileGeneGraphCache graphCache = new FileGeneGraphCache(Path.of(
-                        System.getProperty("csc207.team.graph.cache", "data/team-gene-graphs.json")));
-
-                new AccountAppBuilder(users, new Pbkdf2PasswordService(), comments, graph, graphCache,
-                        null, SearchPaperApp::createSearchPaperUseCaseView).build().setVisible(true);
+                createWorkspace(
+                        Path.of(System.getProperty("csc207.accounts.file", "data/accounts.properties")),
+                        Path.of(System.getProperty("csc207.comments.file", "data/comments.json")),
+                        Path.of(System.getProperty("csc207.team.graph.cache", "data/team-gene-graphs.json")))
+                        .build().setVisible(true);
             }
             catch (AccountStorageException | CommentStorageException exception) {
                 JOptionPane.showMessageDialog(null,
@@ -47,5 +38,27 @@ public final class TeamIntegrationMain {
                         "Could not open saved data", JOptionPane.ERROR_MESSAGE);
             }
         });
+    }
+
+    static AccountAppBuilder createWorkspace(Path accountsFile, Path commentsFile, Path graphCacheFile) {
+        Map<String, GeneCollection> collections = new HashMap<>();
+        Function<String, GeneCollection> forUser =
+                username -> collections.computeIfAbsent(username, key -> new GeneCollection());
+        TeamGeneGraphDataAccessObject graph = new TeamGeneGraphDataAccessObject(
+                username -> forUser.apply(username).genes.getAllGenes(),
+                username -> forUser.apply(username).interactions.getAllInteractions());
+        return new AccountAppBuilder(new FileUserDataAccessObject(accountsFile), new Pbkdf2PasswordService(),
+                new FileCommentDataAccessObject(commentsFile), graph, new FileGeneGraphCache(graphCacheFile),
+                null, SearchPaperApp::createSearchPaperUseCaseView, username -> {
+                    GeneCollection collection = forUser.apply(username);
+                    return new GeneManagementView(
+                            new GeneManagementInteractor(collection.genes, collection.interactions));
+                });
+    }
+
+    /** One pair of in-memory DAOs per account, shared by both gene screens. */
+    private static final class GeneCollection {
+        private final GeneDataAccessObject genes = new GeneDataAccessObject();
+        private final GeneInteractionDataAccessObject interactions = new GeneInteractionDataAccessObject();
     }
 }

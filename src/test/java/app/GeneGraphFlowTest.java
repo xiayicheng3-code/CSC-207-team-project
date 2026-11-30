@@ -5,6 +5,7 @@ import data_access.FileCommentDataAccessObject;
 import data_access.FileGeneGraphCache;
 import data_access.FileUserDataAccessObject;
 import data_access.GeneDataAccessObject;
+import data_access.GeneInteractionDataAccessObject;
 import data_access.TeamGeneGraphDataAccessObject;
 import entity.Gene;
 import entity.GeneGraph;
@@ -44,12 +45,11 @@ class GeneGraphFlowTest {
         Gene right = new Gene("right", "Other gene", Set.of());
         genes.save(left);
         genes.save(right);
-        // The teammate supplies interaction entities; no relationship DAO exists yet.
-        List<GeneInteraction> relationships = List.of(
-                new GeneInteraction("one", left, right, "First relationship", true, ""),
-                new GeneInteraction("two", left, right, "Second relationship", false, ""));
+        GeneInteractionDataAccessObject relationships = new GeneInteractionDataAccessObject();
+        relationships.save(new GeneInteraction("one", left, right, "First relationship", true, ""));
+        relationships.save(new GeneInteraction("two", left, right, "Second relationship", false, ""));
         TeamGeneGraphDataAccessObject source = new TeamGeneGraphDataAccessObject(
-                username -> genes.getAllGenes(), username -> relationships);
+                username -> genes.getAllGenes(), username -> relationships.getAllInteractions());
         FileGeneGraphCache cache = new FileGeneGraphCache(directory.resolve("team-graph.json"));
         ui(() -> {
             GeneGraphView graph = GeneGraphModule.create(source, cache, () -> "Alice");

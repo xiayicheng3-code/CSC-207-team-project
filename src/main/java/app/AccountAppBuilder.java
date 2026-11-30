@@ -19,6 +19,7 @@ import interface_adapter.visualize_genes.RelatedPapersNavigator;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.util.List;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -34,6 +35,7 @@ import use_case.visualize_genes.GeneGraphCacheInterface;
 import use_case.visualize_genes.GeneGraphDataAccessInterface;
 import view.CommentsView;
 import view.GeneGraphView;
+import view.GeneManagementView;
 import view.LoggedInView;
 import view.LoginView;
 import view.SearchPaperView;
@@ -83,6 +85,18 @@ public final class AccountAppBuilder {
       GeneGraphCacheInterface graphCache,
       RelatedPapersNavigator relatedPapersNavigator,
       Supplier<SearchPaperView> searchFactory) {
+    this(users, passwords, comments, graphSource, graphCache, relatedPapersNavigator, searchFactory, null);
+  }
+
+  AccountAppBuilder(
+      FileUserDataAccessObject users,
+      PasswordService passwords,
+      CommentDataAccessInterface comments,
+      GeneGraphDataAccessInterface graphSource,
+      GeneGraphCacheInterface graphCache,
+      RelatedPapersNavigator relatedPapersNavigator,
+      Supplier<SearchPaperView> searchFactory,
+      Function<String, GeneManagementView> managementForUser) {
     ViewManagerModel navigation = new ViewManagerModel();
     new ViewManager(screens, (CardLayout) screens.getLayout(), navigation);
     LoginViewModel loginModel = new LoginViewModel();
@@ -122,6 +136,10 @@ public final class AccountAppBuilder {
         workspace.addTab("Search papers", new JPanel());
       }
       workspace.addTab("Paper comments", commentsView);
+      int managementTab = workspace.getTabCount();
+      if (managementForUser != null) {
+        workspace.addTab("Manage genes", new JPanel());
+      }
       if (graphView != null) {
         workspace.addTab("Gene graph", graphView);
       }
@@ -130,6 +148,11 @@ public final class AccountAppBuilder {
               signedInModel,
               workspace,
               username -> {
+                if (managementForUser != null) {
+                  JPanel management = username == null || username.isBlank()
+                      ? new JPanel() : managementForUser.apply(username);
+                  workspace.setComponentAt(managementTab, management);
+                }
                 if (searchFactory != null) {
                   commentsView.clearPaperChoices();
                   workspace.setComponentAt(

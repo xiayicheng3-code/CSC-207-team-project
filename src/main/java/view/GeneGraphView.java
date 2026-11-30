@@ -257,8 +257,10 @@ public final class GeneGraphView extends JPanel {
         zoomOut.setEnabled(hasNodes);
         motion.setEnabled(hasNodes);
         refresh.setEnabled(username != null);
-        count.setText(model.isLoaded() ? model.getNodes().size() + " genes · "
-                + model.getEdges().size() + " relationships" : " ");
+        int genes = model.getNodes().size();
+        int relationships = model.getEdges().size();
+        count.setText(model.isLoaded() ? genes + (genes == 1 ? " gene · " : " genes · ")
+                + relationships + (relationships == 1 ? " relationship" : " relationships") : " ");
         status.setText(model.getStatus());
         if (!model.isLoaded() && model.getStatus().isEmpty()) {
             status.setText(username == null ? "Sign in to view a gene graph." : "Open this tab to load your gene graph.");

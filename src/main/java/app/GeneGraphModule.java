@@ -10,7 +10,7 @@ import use_case.visualize_genes.VisualizeGenesInteractor;
 import view.GeneGraphView;
 import java.util.function.Supplier;
 
-/** Replace the source adapter with the teammate's saved genes/relationships during integration. */
+/** Wires the graph to the data source selected by the application entry point. */
 public final class GeneGraphModule {
     private GeneGraphModule() { }
 
