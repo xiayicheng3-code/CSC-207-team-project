@@ -4,8 +4,13 @@ import data_access.DemoGeneGraphDataAccessObject;
 import data_access.FileCommentDataAccessObject;
 import data_access.FileGeneGraphCache;
 import data_access.FileUserDataAccessObject;
+import data_access.GeneDataAccessObject;
+import data_access.TeamGeneGraphDataAccessObject;
+import entity.Gene;
 import entity.GeneGraph;
+import entity.GeneInteraction;
 import entity.User;
+import interface_adapter.visualize_genes.GeneGraphViewModel;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import support.AccountTestData;
@@ -21,6 +26,7 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
@@ -30,6 +36,51 @@ import static org.junit.jupiter.api.Assertions.*;
 class GeneGraphFlowTest {
     @TempDir Path directory;
     private JPanel root;
+
+    @Test
+    void teammateDaoPreservesParallelLabelsAndDirectionWhenAGeneIsReplacedById() throws Exception {
+        GeneDataAccessObject genes = new GeneDataAccessObject();
+        Gene left = new Gene("left", "Original gene", Set.of());
+        Gene right = new Gene("right", "Other gene", Set.of());
+        genes.save(left);
+        genes.save(right);
+        // The teammate supplies interaction entities; no relationship DAO exists yet.
+        List<GeneInteraction> relationships = List.of(
+                new GeneInteraction("one", left, right, "First relationship", true, ""),
+                new GeneInteraction("two", left, right, "Second relationship", false, ""));
+        TeamGeneGraphDataAccessObject source = new TeamGeneGraphDataAccessObject(
+                username -> genes.getAllGenes(), username -> relationships);
+        FileGeneGraphCache cache = new FileGeneGraphCache(directory.resolve("team-graph.json"));
+        ui(() -> {
+            GeneGraphView graph = GeneGraphModule.create(source, cache, () -> "Alice");
+            root = graph;
+            graph.sessionChanged("Alice");
+            graph.activate();
+        });
+        GeneGraph before = cache.load("Alice");
+        genes.save(new Gene(left.getId(), "Renamed gene", Set.of()));
+        click("graph.refresh");
+        ui(() -> {
+            for (int i = 0; i < selector().getItemCount(); i++) {
+                GeneGraphViewModel.Node node = (GeneGraphViewModel.Node) selector().getItemAt(i);
+                if (node.getId().equals("left")) { selector().setSelectedItem(node); break; }
+            }
+            assertTrue(text("graph.details").contains("Renamed gene → Other gene\nFirst relationship"));
+            assertTrue(text("graph.details").contains("Renamed gene — Other gene\nSecond relationship"));
+        });
+        GeneGraph after = cache.load("Alice");
+        assertEquals(2, after.getNodes().size());
+        assertEquals(2, after.getEdges().size());
+        for (GeneGraph.Edge edge : after.getEdges()) {
+            assertEquals("left", edge.getSourceId());
+            assertEquals("right", edge.getTargetId());
+            assertEquals(edge.getLabel().equals("First relationship") ? "one" : "two", edge.getId());
+            assertEquals(edge.getId().equals("one"), edge.isDirected());
+        }
+        assertTrue(before.getNodes().stream().anyMatch(node -> node.getId().equals("left")
+                && node.getLabel().equals("Original gene")), "Earlier snapshots must remain unchanged.");
+        assertEquals("Original gene", left.getName(), "Visualization must not rewrite source entities.");
+    }
 
     @Test
     void graphTabLoadsCurrentAccountAndLogoutClearsItsSelectionAndDetails() throws Exception {

@@ -1,7 +1,7 @@
 # Account demo — William Chen
 
 This local implementation covers user stories 6.1–6.3: create an account, log in, and log out.
-It is a Swing demo that can be connected to the team's paper workspace after review.
+The integrated workspace uses the same account flow. This guide covers the standalone Swing demo.
 Comments (5.1–5.4) are now connected to the signed-in screen using sample papers;
 see [the comments guide](comments-demo.md). Gene visualization (3.7) is now in the
 **Gene graph** tab; see [the graph guide](gene-graph-demo.md).
@@ -98,9 +98,9 @@ The `PasswordService` interface allows the interactors to be tested without perf
 - Override the path using the Java VM option `-Dcsc207.accounts.file=/absolute/path/accounts.properties`.
 
 These are implementation choices for the demo, not claims that the course mandates this exact account policy.
-The course database/API adapter has not been integrated. The project still needs a verified external API integration.
+The account demo uses a local account file. The integrated application uses arXiv and Europe PMC for paper search.
 
-## Integration discussion for the meeting
+## Original demo integration discussion (November 17)
 
 - Agree on the team's main screen and replace/extend the current signed-in destination.
 - Reuse one account/session object across the application; obtain the active username through `getCurrentUsername()`.

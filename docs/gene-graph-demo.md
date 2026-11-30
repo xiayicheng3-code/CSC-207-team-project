@@ -1,9 +1,9 @@
 # Gene relationship visualization — William Chen
 
-This implements user story **3.7**: display genes and their recorded relationships
-in a graph. It is a local Swing demonstration connected to the account workspace.
-Gene creation, editing, removal, relationship management, and Genome Browser
-navigation belong to the teammate implementing stories 3.1–3.6.
+User story **3.7** lets a researcher explore genes and their recorded relationships.
+The walkthrough uses the fictional network in `AccountDemoMain`. The
+[integration guide](local-integration.md) describes how `TeamIntegrationMain`
+reads the team's gene entities and what the gene-management screen still needs to supply.
 
 ## Open it for the meeting
 
@@ -91,10 +91,9 @@ zooming, and selection never create, delete, or modify gene relationships.
 
 ## Contract for the gene-management teammate
 
-Implement `GeneGraphDataAccessInterface.loadForUser(String username)` and pass
-that adapter into `GeneGraphModule.create`, replacing
-`DemoGeneGraphDataAccessObject` in the application builder. This method should
-return a `GeneGraph` snapshot of the account's actual collection, including:
+`TeamGeneGraphDataAccessObject` implements
+`GeneGraphDataAccessInterface.loadForUser(String username)`. It maps the
+active account's `Gene` and `GeneInteraction` records into a `GeneGraph` snapshot.
 
 | Data | Fields |
 | --- | --- |
@@ -102,8 +101,6 @@ return a `GeneGraph` snapshot of the account's actual collection, including:
 | Gene node | stable ID, display label, description |
 | Relationship edge | stable ID, source gene ID, target gene ID, label, directed flag |
 
-The teammate can retain their own Gene/Relationship entities and map them to
-these snapshot types. There is no need to replace their storage or CRUD logic.
 IDs must be unique within their node/edge lists, and every relationship endpoint
 must refer to a supplied node. Empty networks, self-links, and multiple edges
 between the same genes are supported. Direction is used only when the source
@@ -155,10 +152,10 @@ the integration decisions and local GitHub issue drafts.
 - The force layout is intended for small networks; larger datasets may need
   filtering or a more scalable layout algorithm.
 
-## Decisions for tomorrow's meeting
+## November 17 meeting questions
 
-William's account, comments, and visualization demos are implemented locally.
-Before integration, agree on:
+These questions guided the original demo. The [integration guide](local-integration.md)
+records the team's implementation as of November 30.
 
 1. The real gene and relationship data fields and stable identifiers supplied
    by the gene-management teammate.
@@ -167,10 +164,6 @@ Before integration, agree on:
 4. How these tabs fit the team's main workspace and shared login session.
 5. Whether the graph persistence requirement includes the visual arrangement,
    in addition to the saved graph content already implemented.
-
-The team's external API integration and other members' features remain separate
-work. Review and test the integrated application before merging. No remote push
-or merge is part of preparing this local demo.
 
 ## Internal verification
 

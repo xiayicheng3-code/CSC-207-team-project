@@ -80,6 +80,8 @@ The team may keep both views, keep one, or later change the storage adapter. Pri
 - **Alternative flows:** an empty result shows an empty-state message; a missing session/paper/view or storage failure is reported.
 - **Postcondition:** only comments authorized for that user, paper, and view are displayed.
 
+The integration test shows both screens using sample papers and a disposable account. [Before opening comments](images/search-results.png) · [After adding a private note](images/paper-comments.png)
+
 ## Code structure
 
 - `entity/Comment.java`: immutable comment data and text/metadata invariants.
@@ -124,8 +126,7 @@ This feature does not introduce an external research-paper API integration.
 
 Run `mvn test`.
 
-The account-and-comments suite contains 77 tests, with additional graph tests in
-the same project. Comment checks include:
+The suite also includes account and graph tests. Comment checks cover the following behaviors.
 - all four comment use cases independently of Swing and real storage;
 - ownership, private/shared separation, paper scoping, missing sessions, invalid text, and storage failures;
 - JSON saving/reloading, edits/deletions surviving restart, Unicode/newlines, duplicate IDs, and malformed files;
@@ -133,4 +134,4 @@ the same project. Comment checks include:
 - the account-to-comments flow across two users, logout cleanup, and reopening saved data.
 
 Screen previews are generated under `target/comment-previews/` by the tests.
-The application still needs the team's real paper screens and a manual demonstration in IntelliJ.
+The [integration guide](local-integration.md) describes opening a live search result in this comments screen.

@@ -1,4 +1,4 @@
-# Project Name
+# Research Paper Manager
 
 ## Team Information
 
@@ -13,11 +13,11 @@
 
 ## Project Description
 
-A research paper manager that links bio-informatics paper and link papers based on genes mentioned. 
+Students and researchers can find papers about a gene, keep notes on what they read, and explore recorded relationships between genes.
 
 ### Domain
 
-Productivity/ Acedemic Research
+Academic research
 
 ---
 
@@ -96,7 +96,7 @@ As a researcher, I want to extract text from uploaded PDFs, so that I can easily
 ### User Story 4.6 View PDFs Inside the Application
 As a researcher, I want to view uploaded PDFs directly within the application, so that I can read research papers without opening an external PDF reader.
 
-## 5. Comment the Paper
+## 5. Comment on a Paper
 
 ### User Story 5.1 Add Comments
 As a researcher, I want to write comments under a paper's abstract, so that I can keep track of what the paper is talking about and share key information extracted from it.
@@ -123,99 +123,83 @@ As a user, I want to log out of my account, so that the next person opening the 
 
 ---
 
-## Use Cases
-### Search the Paper
-Search by keywords(PubMed API) , Adjust result count, View paper details
+## Proposed MVP and contributors
 
-### Build Personal Paper Library
-Save papers, Remove papers, Organize saved papers by gene categories, View Saved Papers, View Papers by Gene
+These roles reflect contributions on this branch and the division discussed by the team. The team still needs to confirm which stories it will demonstrate.
 
-### Manage Gene Interaction
-Add Gene, Remove Gene, Open Gene in Genome Browser (UCSC), Create gene relationships, Edit gene relationships, Remove gene relationships, Visualize gene relationship graph
+| Contributor | User goal | Status in this version |
+| --- | --- | --- |
+| Yicheng Xia | Find papers about a gene and inspect a result (1.1–1.3). | Search and details are available in the signed-in workspace. |
+| Yixin Xu | Keep a personal reading list and find saved papers by gene (2.1–2.5). | Save and remove components exist. The persistent library, tagging, and library screen still need to be connected. |
+| Haixin Wang | Collect genes and maintain relationships between them (3.1–3.6). | Gene and interaction records and an in-memory gene collection exist. The editing screen, stored relationships, and genome-browser action are pending. |
+| Tony Shi | Attach a PDF to a paper and retrieve it later (4.1–4.4). | PDF entity and workflow plan exist. Upload, attach, open, and delete are pending. |
+| William Chen | Keep notes on papers under an account (5.1–5.4, 6.1–6.3) and explore recorded gene relationships (3.7). | Accounts and comments work on search results. The graph displays supplied records. The interactive demo has fictional records. |
 
-### Manage PDF 
-Upload PDFs, Associate PDFs with papers, Open PDFs, Delete PDFs (If have time: Extract Text from PDF, View PDF Inside App)
+### A researcher revisits a paper
 
-### Comment the Paper
-Add the common for the paper, Edit the common for the paper, Delate the common for the paper, View the common for the paper
+1. Sign in, search for a gene, and select a paper.
+2. Open its comments and add a private note. The note appears under that paper. A blank note prompts the researcher to enter text.
+3. Sign out, restart the app, and sign in again. Open the same paper to read or edit the note. A different account can read shared comments and sees only its own private notes.
 
-### Manage User Account
-create account, login account, logout account
+### A researcher explores a gene
 
-(Add additional use cases as needed.)
+1. Sign in and open **Gene graph**. A saved gene appears even if it has no connections. An empty collection shows an empty graph.
+2. Select a gene to see each recorded relationship and its other endpoint. An arrow shows direction. Different labels between the same pair remain separate.
+3. Refresh after the collection changes. If loading fails, the app offers the last saved graph for that account when available and labels it as potentially out of date.
 
----
+## APIs and storage
 
-## Minimal Viable Product (MVP)
+- arXiv supplies preprint metadata and abstracts through its Atom search API. Europe PMC supplies biomedical paper metadata and, when available, text-mined annotations. [arXiv API](https://info.arxiv.org/help/api/user-manual.html) · [Europe PMC API](https://europepmc.org/RestfulWebService)
+- NCBI E-utilities was proposed for gene normalization. The current search code uses local extraction rules and Europe PMC annotations.
+- Accounts and salted password hashes, paper comments, and per-account graph snapshots are saved under `data/`. Comments use the paper URL as their identifier. The proposed persistent paper library would associate each saved paper with its link, PDF path, and gene tags.
 
-| Team Member | MVP Use Case |
-|-------------|--------------|
-| Name | Use Case |
-| Name | Use Case |
-| Name | Use Case |
+## Design diagrams
 
----
+### Graph dependencies
 
-## Entities
+The graph use case owns the interfaces for reading a collection, caching a snapshot, and presenting the result. The concrete data adapters and presenter implement these interfaces. Swing drawing and file paths are outside the use case.
 
-### Entity 1
-paper: one piece of paper, in pdf or link form
+```mermaid
+classDiagram
+    VisualizeGenesController --> VisualizeGenesInputBoundary
+    VisualizeGenesInteractor ..|> VisualizeGenesInputBoundary
+    VisualizeGenesInteractor --> GeneGraphDataAccessInterface
+    VisualizeGenesInteractor --> GeneGraphCacheInterface
+    VisualizeGenesInteractor --> VisualizeGenesOutputBoundary
+    TeamGeneGraphDataAccessObject ..|> GeneGraphDataAccessInterface
+    FileGeneGraphCache ..|> GeneGraphCacheInterface
+    VisualizeGenesPresenter ..|> VisualizeGenesOutputBoundary
+    VisualizeGenesPresenter --> GeneGraphViewModel
+    GeneGraphView --> GeneGraphViewModel
+    GeneGraphView --> VisualizeGenesController
+```
 
-### Entity 2
-research topic: a piece of gene or other research subject of interest
+### What happens when the researcher opens the graph
 
-### Entity 3
-mind map: an generated graph illustrating link between research
+```mermaid
+sequenceDiagram
+    participant V as GeneGraphView
+    participant C as VisualizeGenesController
+    participant I as VisualizeGenesInteractor
+    participant S as TeamGeneGraphDataAccessObject
+    participant F as FileGeneGraphCache
+    participant P as VisualizeGenesPresenter
+    participant M as GeneGraphViewModel
+    V->>C: execute(username)
+    C->>I: execute(input)
+    I->>S: loadForUser(username)
+    S-->>I: GeneGraph with nodes and edges
+    I->>F: save(username, graph)
+    I->>P: prepareSuccessView(output)
+    P->>M: show graph details
+    M-->>V: notify registered listener to redraw
+```
 
-(Add additional entities as needed.)
+### Design choices
 
----
+- **Single responsibility.** The comments use cases check visibility and authorship. The presenter formats an author's name, timestamp, and excerpt. Changing how a date appears therefore leaves the permission rules alone.
+- **Dependency inversion.** The graph interactor asks its source interface for one account's graph. The same use case works with the team's genes, a fictional demo, or a test source that simulates a read failure.
+- **Template Method.** In `AbstractCommentInteractor`, the final `execute` method checks the session and paper, calls `perform`, and presents the visible comments. Add, edit, delete, and view each implement their own step. This gives all four operations the same visibility rules.
+- **Adapter.** The team graph adapter maps each `Gene.getId()` to a node. Each `GeneInteraction` supplies its own ID, left and right gene IDs, label, and direction. A renamed gene keeps its connections because its ID stays the same.
 
-## API Usage
-
-**API Name:**
-arXiv API
-**Documentation:** [Link]
-https://info.arxiv.org/help/api/user-manual.html
-**How it is used in the program:**
-Search for academic papers.
-
-**API Name:**
-Europe PMC REST API
-**Documentation:** [Link]
-https://europepmc.org/restfulwebservice
-**How it is used in the program:**
-Search and categorize academic papers.
-
-**API Name:**
-NCBI E-utilities
-**Documentation:** [Link]
-https://www.ncbi.nlm.nih.gov/home/develop/api/
-**How it is used in the program:**
-gene normalization
----
-
-## Design Diagrams
-
-### UML Class Diagram
-
-
-### Sequence Diagrams
-
----
-
-## How to Run
-
-[Instructions for running the program.]
-Start the main program.
-
----
-
-## Notes
-
-[Any additional project information.]
-
---
-## Data Persistence
-
-Each paper will be stored as a JSON object, including link to the paper, file path to local copy, relevant comments, and a list of genes in that paper. The last shown graph will be cached and saved. 
+[Run the app](README.md#run-the-app) · [Graph walkthrough](docs/gene-graph-demo.md) · [Integration guide](docs/local-integration.md)

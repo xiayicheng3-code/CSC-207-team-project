@@ -1,8 +1,7 @@
-# William's meeting preparation
+# William's November 17 meeting notes
 
-Prepared November 17, 2026. This is a local discussion document. The three issue
-drafts below have not been published to GitHub, and the implementation has not
-been merged into the team's project.
+These November 17 notes record the team's open questions and three draft issues.
+For the current implementation, see the [integration guide](local-integration.md).
 
 ## What is ready to show
 
