@@ -67,6 +67,33 @@ class GeneInteractorTest {
     }
 
     @Test
+    void rejectsRelationshipToGeneOutsideTheCollection() {
+        Gene ownGene = new Gene("Alpha", null);
+        Gene otherGene = new Gene("Beta", null);
+        geneDAO.save(ownGene);
+
+        interactor.addRelationship(new AddGeneRelationshipInputData(
+                ownGene.getId(), otherGene.getId(), "test link", true));
+
+        assertTrue(interactionDAO.getAllInteractions().isEmpty());
+        assertEquals("Choose both genes from your collection.", presenter.errorMessage);
+        assertNull(presenter.outputData);
+    }
+
+    @Test
+    void rejectsBlankRelationshipName() {
+        Gene gene = new Gene("Alpha", null);
+        geneDAO.save(gene);
+
+        interactor.addRelationship(new AddGeneRelationshipInputData(
+                gene.getId(), gene.getId(), "   ", false));
+
+        assertTrue(interactionDAO.getAllInteractions().isEmpty());
+        assertEquals("Relationship name cannot be empty.", presenter.errorMessage);
+        assertNull(presenter.outputData);
+    }
+
+    @Test
     void testEditGene() {
         Gene gene = new Gene("TP53", Set.of("Trp53"));
         geneDAO.save(gene);

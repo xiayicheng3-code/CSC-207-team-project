@@ -22,6 +22,7 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import javax.swing.text.JTextComponent;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -30,8 +31,8 @@ class GeneManagementGraphFlowTest {
   @TempDir Path directory;
   private JPanel root;
 
-  @Test
-  void refreshShowsTheSignedInUsersNewRelationship() throws Exception {
+  @BeforeEach
+  void openWorkspace() throws Exception {
     Path accounts = directory.resolve("accounts.properties");
     FileUserDataAccessObject users = new FileUserDataAccessObject(accounts);
     Pbkdf2PasswordService passwords = new Pbkdf2PasswordService();
@@ -46,7 +47,43 @@ class GeneManagementGraphFlowTest {
                         directory.resolve("comments.json"),
                         directory.resolve("graphs.json"))
                     .buildPanel());
+  }
 
+  @Test
+  void invalidGeneAndRelationshipKeepTheDraftAndLeaveTheGraphUnchanged() throws Exception {
+    login("Alice");
+    SwingUtilities.invokeAndWait(
+        () -> {
+          openTab("Manage genes");
+          addGene("Alpha");
+          addGene("Beta");
+          assertEquals("Gene added successfully.", managementStatus());
+
+          select("genes.left", "Beta");
+          select("genes.right", "Alpha");
+          write("genes.relationship", "draft link");
+          addGene("Alpha");
+
+          assertEquals("A gene with this name already exists.", managementStatus());
+          assertEquals("Alpha", ((JTextComponent) component("genes.name")).getText());
+          assertEquals(2, combo("genes.left").getItemCount());
+          assertEquals("draft link", ((JTextComponent) component("genes.relationship")).getText());
+
+          write("genes.relationship", "  ");
+          click("genes.saveRelationship");
+          assertEquals("Relationship name cannot be empty.", managementStatus());
+          assertEquals("Beta", combo("genes.left").getSelectedItem().toString());
+          assertEquals("Alpha", combo("genes.right").getSelectedItem().toString());
+          assertEquals("  ", ((JTextComponent) component("genes.relationship")).getText());
+          openTab("Gene graph");
+          click("graph.refresh");
+          assertEquals("2 genes · 0 relationships", ((JLabel) component("graph.count")).getText());
+          click("session.logout");
+        });
+  }
+
+  @Test
+  void refreshShowsTheSignedInUsersNewRelationship() throws Exception {
     login("Alice");
     SwingUtilities.invokeAndWait(
         () -> {
@@ -148,6 +185,10 @@ class GeneManagementGraphFlowTest {
   private void addGene(String name) {
     write("genes.name", name);
     click("genes.add");
+  }
+
+  private String managementStatus() {
+    return ((JLabel) component("genes.status")).getText();
   }
 
   private void write(String field, String value) {

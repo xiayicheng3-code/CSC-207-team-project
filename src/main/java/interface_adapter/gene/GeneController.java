@@ -1,6 +1,7 @@
 package interface_adapter.gene;
 
 import use_case.gene.AddGeneInputData;
+import use_case.gene.AddGeneRelationshipInputData;
 import use_case.gene.EditGeneInputData;
 import use_case.gene.DeleteGeneInputData;
 import use_case.gene.SearchGeneInputData;
@@ -21,6 +22,10 @@ public class GeneController {
                 new AddGeneInputData(name, orthologNames);
 
         interactor.addGene(inputData);
+    }
+
+    public void addRelationship(String leftId, String rightId, String name, boolean directed) {
+        interactor.addRelationship(new AddGeneRelationshipInputData(leftId, rightId, name, directed));
     }
 
     public void editGene(String id, String name,

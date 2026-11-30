@@ -1,6 +1,7 @@
 package use_case.gene;
 
 import entity.Gene;
+import entity.GeneInteraction;
 
 public class GeneInteractor implements GeneInputBoundary {
 
@@ -48,6 +49,26 @@ public class GeneInteractor implements GeneInputBoundary {
         geneDAO.save(gene);
 
         presentUpdatedGenes("Gene added successfully.");
+    }
+
+    @Override
+    public void addRelationship(AddGeneRelationshipInputData inputData) {
+        Gene left = geneDAO.getGeneById(inputData.getLeftId());
+        Gene right = geneDAO.getGeneById(inputData.getRightId());
+        if (left == null || right == null) {
+            presenter.prepareFailView("Choose both genes from your collection.");
+            return;
+        }
+
+        GeneInteraction relationship;
+        try {
+            relationship = new GeneInteraction(left, right, inputData.getName(), inputData.isDirected(), "");
+        } catch (IllegalArgumentException exception) {
+            presenter.prepareFailView(exception.getMessage());
+            return;
+        }
+        interactionDAO.save(relationship);
+        presentUpdatedGenes("Relationship saved. Refresh the gene graph to see it.");
     }
 
     @Override

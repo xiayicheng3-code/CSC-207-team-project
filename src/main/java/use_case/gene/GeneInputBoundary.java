@@ -4,6 +4,8 @@ public interface GeneInputBoundary {
 
     void addGene(AddGeneInputData inputData);
 
+    void addRelationship(AddGeneRelationshipInputData inputData);
+
     void editGene(EditGeneInputData inputData);
 
     void deleteGene(DeleteGeneInputData inputData);

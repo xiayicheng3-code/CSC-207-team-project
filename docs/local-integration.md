@@ -5,7 +5,7 @@ For setup, use the [run instructions](../README.md#run-the-app). `TeamIntegratio
 ## How the features connect
 
 - **Accounts and comments.** One session supplies the active username. The search result's URL is the comment thread ID. Opening a result passes its title and abstract to the comments screen. A new login receives a fresh search screen, so a late result from an earlier session cannot replace its results.
-- **Gene management and graph.** The **Manage genes** tab writes to the signed-in user's `GeneDataAccessObject` and `GeneInteractionDataAccessObject`. **Gene graph → Refresh** reads the same two stores. A gene without connections appears as a single node. Each relationship keeps its own ID and label. For a directed relationship, the arrow points from the left gene to the right gene.
+- **Gene management and graph.** The **Manage genes** tab calls `GeneController` to add a gene or record a relationship. `GeneInteractor` saves to the signed-in user's DAOs, and `GenePresenter` updates the screen through `GeneViewModel`. **Gene graph → Refresh** uses `TeamGeneGraphDataAccessObject` to read those same DAOs. It displays each gene as a node and each relationship as a labeled edge. Directed edges point from the left gene to the right gene.
 - **Account and restart behavior.** Switching accounts selects a separate pair of stores. Signing back into the first account restores its collection during the same app run. Restarting the app clears these in-memory stores.
 - **Graph storage.** Refresh reads the source and saves a snapshot under the account. If that source fails later, the graph can show the saved snapshot with a warning. An empty collection is a successful result and replaces an older snapshot.
 
@@ -24,7 +24,7 @@ Haixin's feature branch added the entity and DAO contracts the graph reads. The 
 
 Run `mvn clean test`. `TeamIntegrationFlowTest` follows a paper from search into private and shared comments, checks persistence, and switches accounts. `GeneManagementGraphFlowTest` records a relationship in the management tab and checks it in the refreshed graph. `GeneGraphFlowTest` exercises the graph with the team's gene records and with sample records. Tests use temporary files and deterministic search sources.
 
-A clean Java 11 build on November 30 passed all 133 tests. An earlier JaCoCo run, before the management tab was added, measured 575 of 701 executable lines across the entities and use cases (82.0%).
+A clean Java 11 build on November 30 passed all 184 tests, including the management-to-graph flow and validation of rejected saves. An earlier JaCoCo run, before the management tab was added, measured 575 of 701 executable lines across the entities and use cases (82.0%).
 
 For a live demo, search for `BRCA1`, open a result, add a note, then restart and open the same paper again. On November 30 the desktop returned ten results and opened a selected arXiv paper in Safari. Europe PMC timed out in two separate source checks that day. Search can display results from the responding source without announcing the other source's failure.
 

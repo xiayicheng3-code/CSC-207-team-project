@@ -1,10 +1,13 @@
 package view;
 
-import entity.Gene;
-import use_case.gene.GeneManagementInteractor;
+import interface_adapter.gene.GeneController;
+import interface_adapter.gene.GeneState;
+import interface_adapter.gene.GeneViewModel;
+import use_case.gene.GeneOutputData.GeneInfo;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.util.Set;
 import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -16,7 +19,8 @@ import javax.swing.JTextField;
 
 /** Edits the collection used by the signed-in user's gene graph. */
 public final class GeneManagementView extends JPanel {
-    private final GeneManagementInteractor management;
+    private final GeneController controller;
+    private final GeneViewModel model;
     private final JTextField name = new JTextField(24);
     private final JComboBox<GeneOption> left = new JComboBox<>();
     private final JComboBox<GeneOption> right = new JComboBox<>();
@@ -25,9 +29,10 @@ public final class GeneManagementView extends JPanel {
     private final JButton saveRelationship = new JButton("Save relationship");
     private final JLabel status = new JLabel(" ");
 
-    public GeneManagementView(GeneManagementInteractor management) {
+    public GeneManagementView(GeneController controller, GeneViewModel model) {
         super(new BorderLayout());
-        this.management = management;
+        this.controller = controller;
+        this.model = model;
         JPanel form = AccountViewSupport.form("Manage genes",
                 "Your account keeps these genes and relationships while the app is open.");
         AccountViewSupport.field(form, "Gene name", name, "genes.name");
@@ -48,13 +53,12 @@ public final class GeneManagementView extends JPanel {
         form.add(status);
         add(new JScrollPane(form), BorderLayout.CENTER);
 
-        for (Gene gene : management.getGenes()) {
-            addOption(gene);
-        }
-        saveRelationship.setEnabled(left.getItemCount() > 0);
-        if (right.getItemCount() > 1) {
-            right.setSelectedIndex(1);
-        }
+        model.addPropertyChangeListener(event -> {
+            if (GeneViewModel.STATE_PROPERTY.equals(event.getPropertyName())) {
+                render(model.getState());
+            }
+        });
+        controller.getAllGenes();
         addGene.addActionListener(event -> addGene());
         name.addActionListener(event -> addGene());
         saveRelationship.addActionListener(event -> saveRelationship());
@@ -71,38 +75,48 @@ public final class GeneManagementView extends JPanel {
         form.add(Box.createVerticalStrut(12));
     }
 
-    private void addOption(Gene gene) {
-        GeneOption option = new GeneOption(gene);
-        left.addItem(option);
-        right.addItem(option);
+    private void render(GeneState state) {
+        if (!state.getErrorMessage().isEmpty()) {
+            status.setText(state.getErrorMessage());
+            return;
+        }
+        GeneOption previousLeft = (GeneOption) left.getSelectedItem();
+        GeneOption previousRight = (GeneOption) right.getSelectedItem();
+        left.removeAllItems();
+        right.removeAllItems();
+        for (GeneInfo gene : state.getGenes()) {
+            GeneOption option = new GeneOption(gene);
+            left.addItem(option);
+            right.addItem(option);
+            if (previousLeft != null && option.id.equals(previousLeft.id)) {
+                left.setSelectedItem(option);
+            }
+            if (previousRight != null && option.id.equals(previousRight.id)) {
+                right.setSelectedItem(option);
+            }
+        }
+        if (previousRight == null && right.getItemCount() > 1) {
+            right.setSelectedIndex(1);
+        }
+        saveRelationship.setEnabled(left.getItemCount() > 0);
+        status.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
     }
 
     private void addGene() {
-        try {
-            Gene gene = management.addGene(name.getText());
-            addOption(gene);
+        controller.addGene(name.getText().strip(), Set.of());
+        if (model.getState().getErrorMessage().isEmpty()) {
             right.setSelectedIndex(right.getItemCount() - 1);
-            saveRelationship.setEnabled(true);
             name.setText("");
-            status.setText("Gene added to your collection.");
-        } catch (IllegalArgumentException exception) {
-            status.setText(exception.getMessage());
         }
     }
 
     private void saveRelationship() {
         GeneOption source = (GeneOption) left.getSelectedItem();
         GeneOption target = (GeneOption) right.getSelectedItem();
-        if (source == null || target == null) {
-            status.setText("Choose both genes from your collection.");
-            return;
-        }
-        try {
-            management.addRelationship(source.id, target.id, relationship.getText(), directed.isSelected());
+        controller.addRelationship(source == null ? null : source.id, target == null ? null : target.id,
+                relationship.getText().strip(), directed.isSelected());
+        if (model.getState().getErrorMessage().isEmpty()) {
             relationship.setText("");
-            status.setText("Relationship saved. Refresh the gene graph to see it.");
-        } catch (IllegalArgumentException exception) {
-            status.setText(exception.getMessage());
         }
     }
 
@@ -111,7 +125,7 @@ public final class GeneManagementView extends JPanel {
         private final String id;
         private final String name;
 
-        private GeneOption(Gene gene) {
+        private GeneOption(GeneInfo gene) {
             this.id = gene.getId();
             this.name = gene.getName();
         }
