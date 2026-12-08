@@ -3,11 +3,19 @@ package interface_adapter.gene;
 import use_case.gene.GeneInteractionOutputBoundary;
 import use_case.gene.GeneInteractionOutputData;
 
+/**
+ * Presenter for gene interaction use cases.
+ */
 public class GeneInteractionPresenter
         implements GeneInteractionOutputBoundary {
 
     private final GeneInteractionViewModel viewModel;
 
+    /**
+     * Creates a presenter that updates the given gene interaction view model.
+     *
+     * @param viewModel the view model updated with interaction results
+     */
     public GeneInteractionPresenter(
             GeneInteractionViewModel viewModel) {
 

@@ -15,6 +15,16 @@ public class GeneInteraction {
     private boolean directed;
     private String description;
 
+    /**
+     * Creates a gene interaction with a generated identifier.
+     *
+     * @param leftGene the source or first gene in the interaction
+     * @param rightGene the target or second gene in the interaction
+     * @param relationshipName the label describing the relationship
+     * @param directed {@code true} if the relationship is directed, {@code false} otherwise
+     * @param description optional additional details about the interaction
+     * @throws IllegalArgumentException if either gene is {@code null} or {@code relationshipName} is blank
+     */
     public GeneInteraction(Gene leftGene, Gene rightGene,
                            String relationshipName,
                            boolean directed,
@@ -23,6 +33,18 @@ public class GeneInteraction {
                 relationshipName, directed, description);
     }
 
+    /**
+     * Creates a gene interaction with an explicit identifier.
+     *
+     * @param id the unique interaction identifier
+     * @param leftGene the source or first gene in the interaction
+     * @param rightGene the target or second gene in the interaction
+     * @param relationshipName the label describing the relationship
+     * @param directed {@code true} if the relationship is directed, {@code false} otherwise
+     * @param description optional additional details about the interaction
+     * @throws IllegalArgumentException if {@code id} is blank, either gene is {@code null}, or
+     *     {@code relationshipName} is blank
+     */
     public GeneInteraction(String id, Gene leftGene, Gene rightGene,
                            String relationshipName,
                            boolean directed,
@@ -71,9 +93,15 @@ public class GeneInteraction {
         return description;
     }
 
+    /**
+     * Sets the relationship name after verifying it is non-blank.
+     *
+     * @param relationshipName the new relationship name
+     * @throws IllegalArgumentException if {@code relationshipName} is {@code null} or blank
+     */
     public void setRelationshipName(String relationshipName) {
-        if (relationshipName == null ||
-                relationshipName.trim().isEmpty()) {
+        if (relationshipName == null
+                || relationshipName.trim().isEmpty()) {
             throw new IllegalArgumentException(
                     "Relationship name cannot be empty.");
         }

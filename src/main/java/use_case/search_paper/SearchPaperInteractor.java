@@ -1,7 +1,6 @@
 package use_case.search_paper;
 
 import entity.SearchedPaper;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -20,10 +19,21 @@ public class SearchPaperInteractor implements SearchPaperInputBoundary {
     private final SearchPaperOutputBoundary searchPaperOutputBoundary;
     private final ArrayList<SearchPaperDataAccessInterface> searchPaperDataAccessObjects;
 
+    /**
+     * Creates a search interactor with no initial data access sources configured.
+     *
+     * @param searchPaperOutputBoundary the presenter that receives search outcomes
+     */
     public SearchPaperInteractor(SearchPaperOutputBoundary searchPaperOutputBoundary) {
         this(searchPaperOutputBoundary, new ArrayList<>());
     }
 
+    /**
+     * Creates a search interactor with the given presenter and list of paper data sources.
+     *
+     * @param searchPaperOutputBoundary the presenter that receives search outcomes
+     * @param dataAccessObjects the data sources to query for papers
+     */
     public SearchPaperInteractor(
             SearchPaperOutputBoundary searchPaperOutputBoundary,
             List<SearchPaperDataAccessInterface> dataAccessObjects) {
@@ -39,6 +49,11 @@ public class SearchPaperInteractor implements SearchPaperInputBoundary {
         }
     }
 
+    /**
+     * Registers an additional non-null paper data source to be queried during searches.
+     *
+     * @param searchPaperDataAccessObject the paper data access source to add
+     */
     public void addDataAccessObject(SearchPaperDataAccessInterface searchPaperDataAccessObject) {
         if (searchPaperDataAccessObject != null) {
             searchPaperDataAccessObjects.add(searchPaperDataAccessObject);
@@ -108,7 +123,7 @@ public class SearchPaperInteractor implements SearchPaperInputBoundary {
 
         for (RankedCandidate candidate : candidates) {
             SearchedPaper paper = candidate.paper;
-            String doiKey = normalizeDoiKey(paper.getDOI());
+            String doiKey = normalizeDoiKey(paper.getDoi());
             String titleKey = normalizeTitleKey(paper.getTitle());
 
             MergedCandidate existing = null;
@@ -306,7 +321,7 @@ public class SearchPaperInteractor implements SearchPaperInputBoundary {
         private double score;
 
         private MergedCandidate(SearchedPaper paper, int sourceRank, int insertionOrder) {
-            this.doi = safeTrim(paper.getDOI());
+            this.doi = safeTrim(paper.getDoi());
             this.title = safeTrim(paper.getTitle());
             this.authors = safeTrim(paper.getAuthors());
             this.paperAbstract = safeTrim(paper.getPaperabstract());
@@ -320,7 +335,7 @@ public class SearchPaperInteractor implements SearchPaperInputBoundary {
             this.sourceMatches++;
             this.bestSourceRank = Math.min(this.bestSourceRank, otherSourceRank);
 
-            String otherDoi = safeTrim(other.getDOI());
+            String otherDoi = safeTrim(other.getDoi());
             if (this.doi.isEmpty() && !otherDoi.isEmpty()) {
                 this.doi = otherDoi;
             }

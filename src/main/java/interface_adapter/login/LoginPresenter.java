@@ -15,6 +15,13 @@ public class LoginPresenter implements LoginOutputBoundary {
     private final LoggedInViewModel loggedInViewModel;
     private final ViewManagerModel viewManagerModel;
 
+    /**
+     * Creates a presenter coordinating the view manager, logged-in, and login view models.
+     *
+     * @param viewManagerModel the model controlling the active view
+     * @param loggedInViewModel the view model for the logged-in view
+     * @param loginViewModel the view model for the login view
+     */
     public LoginPresenter(ViewManagerModel viewManagerModel,
                           LoggedInViewModel loggedInViewModel,
                           LoginViewModel loginViewModel) {

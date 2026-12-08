@@ -20,10 +20,18 @@ import org.xml.sax.InputSource;
 public class ArxivPaperDataAccessObject extends AbstractPaperDataAccessObject {
     public static final String DEFAULT_API_URL = "https://export.arxiv.org/api/query";
 
+    /**
+     * Creates an arXiv paper data access object with the default HTTP client.
+     */
     public ArxivPaperDataAccessObject() {
         super();
     }
 
+    /**
+     * Creates an arXiv paper data access object using the given HTTP client.
+     *
+     * @param okHttpClient the HTTP client used to send requests to the arXiv API
+     */
     public ArxivPaperDataAccessObject(OkHttpClient okHttpClient) {
         super(okHttpClient);
     }
@@ -92,6 +100,12 @@ public class ArxivPaperDataAccessObject extends AbstractPaperDataAccessObject {
         return nodes.item(0).getTextContent().replaceAll("\\s+", " ").trim();
     }
 
+    /**
+     * Runs a sample arXiv paper search and prints the results to standard output.
+     *
+     * @param args command-line arguments (unused)
+     * @throws Exception if the arXiv query or XML parsing fails
+     */
     public static void main(String[] args) throws Exception {
         ArrayList<SearchedPaper> searchedPapers =
                 new ArxivPaperDataAccessObject().searchPaper("BRCA1 bioinformatics", 2);

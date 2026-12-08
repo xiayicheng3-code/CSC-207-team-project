@@ -28,6 +28,12 @@ public class DeletePdfView extends JPanel implements DeletePdfViewModelListener 
     private final DeletePdfViewModel viewModel;
     private final Supplier<List<PdfFile>> loadPdfs;
 
+    /**
+     * Creates the view for listing and deleting uploaded PDF files.
+     *
+     * @param viewModel the view model providing deletion status updates
+     * @param loadPdfs supplier returning the current user's uploaded PDFs
+     */
     public DeletePdfView(DeletePdfViewModel viewModel,
                          Supplier<List<PdfFile>> loadPdfs) {
         this.viewModel = viewModel;
@@ -86,6 +92,9 @@ public class DeletePdfView extends JPanel implements DeletePdfViewModelListener 
         pdfList.setCellRenderer(new PdfFileCellRenderer(paperUrlForPdf));
     }
 
+    /**
+     * Reloads the displayed list of uploaded PDFs from the supplier.
+     */
     public void refreshPdfs() {
         pdfs.clear();
         loadPdfs.get().forEach(pdfs::addElement);

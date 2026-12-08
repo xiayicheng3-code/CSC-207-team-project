@@ -1,5 +1,9 @@
 package data_access;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import entity.SearchedPaper;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,10 +16,6 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ArxivPaperDataAccessObjectTest {
     private static final MediaType XML_MEDIA_TYPE = MediaType.get("application/atom+xml; charset=utf-8");
@@ -54,7 +54,7 @@ class ArxivPaperDataAccessObjectTest {
                 .build();
 
         ArxivPaperDataAccessObject dao = new ArxivPaperDataAccessObject(client);
-        ArrayList<SearchedPaper> papers = dao.searchPaper("  bioinformatics deep learning  ", 2);
+        final ArrayList<SearchedPaper> papers = dao.searchPaper("  bioinformatics deep learning  ", 2);
 
         assertEquals(1, requestedUrls.size());
         assertEquals("all:bioinformatics deep learning", requestedUrls.get(0).queryParameter("search_query"));
@@ -64,7 +64,7 @@ class ArxivPaperDataAccessObjectTest {
         assertEquals(2, papers.size());
 
         SearchedPaper first = papers.get(0);
-        assertEquals("10.1093/bib/bbw068", first.getDOI());
+        assertEquals("10.1093/bib/bbw068", first.getDoi());
         assertEquals("Deep Learning in Bioinformatics", first.getTitle());
         assertEquals("Seonwoo Min, Byunghan Lee, Sungroh Yoon", first.getAuthors());
         assertEquals("We review deep learning methods for genomics.", first.getPaperabstract());
@@ -72,7 +72,7 @@ class ArxivPaperDataAccessObjectTest {
         assertTrue(first.getGenes().isEmpty());
 
         SearchedPaper second = papers.get(1);
-        assertEquals("", second.getDOI());
+        assertEquals("", second.getDoi());
         assertEquals("Single-Cell Gene Regulatory Networks", second.getTitle());
         assertEquals("Alice Chen", second.getAuthors());
         assertEquals("Preprint studying BRCA1 pathways without a publisher DOI yet.", second.getPaperabstract());

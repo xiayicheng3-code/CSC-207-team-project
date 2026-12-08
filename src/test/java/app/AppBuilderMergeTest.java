@@ -1,5 +1,13 @@
 package app;
 
+import static app.SwingTestComponents.find;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.Gene;
 import entity.PaperLibrary;
@@ -28,14 +36,6 @@ import view.GeneManagementView;
 import view.OrganizePaperView;
 import view.SearchPaperView;
 import view.ViewSavedPapersView;
-
-import static app.SwingTestComponents.find;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AppBuilderMergeTest {
     @TempDir

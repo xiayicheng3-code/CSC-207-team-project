@@ -1,5 +1,11 @@
 package app;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.FileGeneDataAccessObject;
 import data_access.FileGeneInteractionDataAccessObject;
 import entity.Gene;
@@ -19,12 +25,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import view.GeneManagementView;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 class GeneWorkspaceTest {
     @TempDir
     Path root;
@@ -39,7 +39,7 @@ class GeneWorkspaceTest {
         SwingUtilities.invokeAndWait(() -> {
             workspace = new GeneWorkspace(root, user -> id -> false);
             workspace.sessionChanged("A");
-            JList<?> oldRows = relationships();
+            final JList<?> oldRows = relationships();
             assertOnlyRow("A link");
             JButton oldRefresh = (JButton) find(workspace, "Refresh");
             assertNotNull(oldRefresh);

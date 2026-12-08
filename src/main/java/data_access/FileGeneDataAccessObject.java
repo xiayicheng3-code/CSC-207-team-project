@@ -6,6 +6,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import org.json.JSONArray;
 
+/**
+ * File-backed gene data access object that persists gene records as JSON.
+ */
 public class FileGeneDataAccessObject
         extends GeneDataAccessObject {
 
@@ -13,6 +16,11 @@ public class FileGeneDataAccessObject
 
     private final GeneMapper mapper = new GeneMapper();
 
+    /**
+     * Creates a file-backed gene data access object and loads any existing genes from disk.
+     *
+     * @param filePath the path to the JSON file storing gene records
+     */
     public FileGeneDataAccessObject(Path filePath) {
         this.filePath = filePath;
         loadFromFile();
@@ -35,7 +43,7 @@ public class FileGeneDataAccessObject
         JSONArray array = new JSONArray();
 
         for (Gene gene : getAllGenes()) {
-            array.put(mapper.toJSON(gene));
+            array.put(mapper.toJson(gene));
         }
 
         try {
@@ -63,7 +71,7 @@ public class FileGeneDataAccessObject
 
             for (int i = 0; i < array.length(); i++) {
 
-                Gene gene = mapper.fromJSON(
+                Gene gene = mapper.fromJson(
                         array.getJSONObject(i));
 
                 super.save(gene);

@@ -17,6 +17,15 @@ public final class CommentOutputData {
     private final String selectedId;
     private final String message;
 
+    /**
+     * Creates a comment output snapshot for the given viewer and authorized comments.
+     *
+     * @param viewer username of the viewing user
+     * @param input original comment request identifying the paper and visibility scope
+     * @param comments authorized comments to include in the snapshot
+     * @param selectedId identifier of the highlighted comment, or {@code null}
+     * @param message status message describing the completed action
+     */
     public CommentOutputData(String viewer, CommentInputData input, List<Comment> comments,
                              String selectedId, String message) {
         this.viewer = viewer;
@@ -52,6 +61,9 @@ public final class CommentOutputData {
         return message;
     }
 
+    /**
+     * Immutable presentation-ready view of a single comment relative to the current viewer.
+     */
     public static final class Entry {
         private final String id;
         private final String author;

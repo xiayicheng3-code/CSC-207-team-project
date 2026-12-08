@@ -33,6 +33,11 @@ public final class FileCommentDataAccessObject implements CommentDataAccessInter
     private static final Object WRITE_LOCK = new Object();
     private final Path file;
 
+    /**
+     * Creates a file-backed comment data access object storing threads in the given JSON file.
+     *
+     * @param file the path to the JSON file used for comment storage
+     */
     public FileCommentDataAccessObject(Path file) {
         this.file = file.toAbsolutePath().normalize();
     }
@@ -121,7 +126,7 @@ public final class FileCommentDataAccessObject implements CommentDataAccessInter
                 // A stable sibling lock survives the atomic replacement of the data file.
                 try (FileChannel channel = FileChannel.open(lockFile, StandardOpenOption.CREATE,
                         StandardOpenOption.WRITE);
-                     FileLock ignored = channel.lock()) {
+                        FileLock ignored = channel.lock()) {
                     Map<String, Comment> all = load();
                     change.accept(all);
                     persist(all);
@@ -156,7 +161,9 @@ public final class FileCommentDataAccessObject implements CommentDataAccessInter
             if (temporary != null) {
                 try {
                     Files.deleteIfExists(temporary);
-                } catch (IOException ignored) { /* Preserve the original storage error. */ }
+                } catch (IOException ignored) {
+                    // Preserve the original storage error.
+                }
             }
         }
     }

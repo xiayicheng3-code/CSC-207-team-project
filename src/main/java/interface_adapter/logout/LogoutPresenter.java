@@ -16,6 +16,13 @@ public class LogoutPresenter implements LogoutOutputBoundary {
     private final LoggedInViewModel loggedIn;
     private final LoginViewModel login;
 
+    /**
+     * Creates a presenter coordinating the view manager, logged-in, and login view models on logout.
+     *
+     * @param views the view manager controlling the active view
+     * @param loggedIn the view model for the logged-in screen
+     * @param login the view model for the login screen
+     */
     public LogoutPresenter(ViewManagerModel views, LoggedInViewModel loggedIn, LoginViewModel login) {
         this.views = views;
         this.loggedIn = loggedIn;

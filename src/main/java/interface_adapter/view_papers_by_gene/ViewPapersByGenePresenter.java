@@ -4,9 +4,17 @@ import java.util.List;
 import use_case.view_papers_by_gene.ViewPapersByGeneOutputBoundary;
 import use_case.view_papers_by_gene.ViewPapersByGeneOutputData;
 
+/**
+ * Presenter for the view papers by gene use case.
+ */
 public class ViewPapersByGenePresenter implements ViewPapersByGeneOutputBoundary {
     private final ViewPapersByGeneViewModel model;
 
+    /**
+     * Constructs a {@code ViewPapersByGenePresenter} with the given view model.
+     *
+     * @param model the view model to update with matching saved paper URLs
+     */
     public ViewPapersByGenePresenter(ViewPapersByGeneViewModel model) {
         this.model = model;
     }

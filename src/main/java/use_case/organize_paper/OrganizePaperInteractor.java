@@ -16,7 +16,14 @@ public class OrganizePaperInteractor implements OrganizePaperInputBoundary {
     private final OrganizePaperOutputBoundary presenter;
     private final String userId;
 
-    // The gene DAO must be the current user's gene collection (shared with story 3.1).
+    /**
+     * Creates an interactor for organizing papers in the specified user's library.
+     *
+     * @param libraries the data access interface for paper libraries
+     * @param genes the data access interface for the current user's gene collection (shared with story 3.1)
+     * @param presenter the output boundary for presenting library and tagging results
+     * @param userId the identifier of the current user
+     */
     public OrganizePaperInteractor(OrganizePaperDataAccessInterface libraries,
                                    GeneDataAccessInterface genes,
                                    OrganizePaperOutputBoundary presenter, String userId) {

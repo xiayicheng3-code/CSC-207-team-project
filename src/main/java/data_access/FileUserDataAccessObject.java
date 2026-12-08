@@ -30,6 +30,11 @@ public final class FileUserDataAccessObject implements LoginUserDataAccessInterf
     private final Path file;
     private String currentUsername;
 
+    /**
+     * Creates a file-backed user data access object and validates an existing account file if present.
+     *
+     * @param file the path to the properties file storing user accounts
+     */
     public FileUserDataAccessObject(Path file) {
         this.file = file.toAbsolutePath().normalize();
         if (Files.exists(this.file)) {
@@ -75,7 +80,7 @@ public final class FileUserDataAccessObject implements LoginUserDataAccessInterf
                 // Hold a separate lock file because writing replaces the account file itself.
                 try (FileChannel channel = FileChannel.open(lockFile, StandardOpenOption.CREATE,
                         StandardOpenOption.WRITE);
-                     FileLock ignored = channel.lock()) {
+                        FileLock ignored = channel.lock()) {
                     Properties accounts = readAccounts();
                     if (accounts.containsKey(user.getName())) {
                         throw new DuplicateUsernameException();
@@ -105,7 +110,9 @@ public final class FileUserDataAccessObject implements LoginUserDataAccessInterf
             if (temporary != null) {
                 try {
                     Files.deleteIfExists(temporary);
-                } catch (IOException ignored) { /* The original failure is more useful to the caller. */ }
+                } catch (IOException ignored) {
+                    // The original failure is more useful to the caller.
+                }
             }
         }
     }

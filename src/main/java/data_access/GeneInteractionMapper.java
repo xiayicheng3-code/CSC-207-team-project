@@ -5,9 +5,18 @@ import entity.GeneInteraction;
 import org.json.JSONObject;
 import use_case.gene.GeneDataAccessInterface;
 
+/**
+ * Maps {@link GeneInteraction} entities to and from their JSON representations.
+ */
 public class GeneInteractionMapper {
 
-    public JSONObject toJSON(GeneInteraction interaction) {
+    /**
+     * Serializes a gene interaction into a JSON object.
+     *
+     * @param interaction the gene interaction to serialize
+     * @return the resulting JSON object
+     */
+    public JSONObject toJson(GeneInteraction interaction) {
 
         JSONObject json = new JSONObject();
 
@@ -29,7 +38,15 @@ public class GeneInteractionMapper {
         return json;
     }
 
-    public GeneInteraction fromJSON(
+    /**
+     * Deserializes a gene interaction from a JSON object, resolving referenced genes via the given DAO.
+     *
+     * @param json the JSON object representing a gene interaction
+     * @param geneDAO the gene data access object used to look up the left and right genes
+     * @return the reconstructed gene interaction
+     * @throws IllegalArgumentException if either referenced gene does not exist in {@code geneDAO}
+     */
+    public GeneInteraction fromJson(
             JSONObject json,
             GeneDataAccessInterface geneDAO) {
 

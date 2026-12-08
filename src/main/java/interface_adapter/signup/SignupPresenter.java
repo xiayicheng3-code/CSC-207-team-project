@@ -6,11 +6,21 @@ import interface_adapter.login.LoginViewModel;
 import use_case.signup.SignupOutputBoundary;
 import use_case.signup.SignupOutputData;
 
+/**
+ * Presenter for the signup use case.
+ */
 public class SignupPresenter implements SignupOutputBoundary {
     private final ViewManagerModel views;
     private final SignupViewModel signup;
     private final LoginViewModel login;
 
+    /**
+     * Constructs a {@code SignupPresenter} with the required view models.
+     *
+     * @param views the view manager model controlling active views
+     * @param signup the signup view model
+     * @param login the login view model
+     */
     public SignupPresenter(ViewManagerModel views, SignupViewModel signup, LoginViewModel login) {
         this.views = views;
         this.signup = signup;

@@ -6,9 +6,18 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+/**
+ * Maps {@link Gene} entities to and from their JSON representations.
+ */
 public class GeneMapper {
 
-    public JSONObject toJSON(Gene gene) {
+    /**
+     * Serializes a gene into a JSON object.
+     *
+     * @param gene the gene to serialize
+     * @return the resulting JSON object
+     */
+    public JSONObject toJson(Gene gene) {
 
         JSONObject json = new JSONObject();
 
@@ -20,7 +29,13 @@ public class GeneMapper {
         return json;
     }
 
-    public Gene fromJSON(JSONObject json) {
+    /**
+     * Deserializes a gene from a JSON object.
+     *
+     * @param json the JSON object representing a gene
+     * @return the reconstructed gene
+     */
+    public Gene fromJson(JSONObject json) {
 
         String id = json.getString("id");
         String name = json.getString("name");

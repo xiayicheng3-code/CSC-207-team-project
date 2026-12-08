@@ -1,5 +1,10 @@
 package use_case.organize_paper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.GeneDataAccessObject;
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.Gene;
@@ -10,11 +15,6 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OrganizePaperInteractorTest {
     private final InMemoryPaperLibraryDataAccess libraries = new InMemoryPaperLibraryDataAccess();

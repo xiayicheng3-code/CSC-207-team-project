@@ -1,16 +1,16 @@
 package use_case.search_paper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import entity.SearchedPaper;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SearchPaperInteractorTest {
 
@@ -90,7 +90,7 @@ class SearchPaperInteractorTest {
 
         // Ranked #1: matches both BRCA1 & TP53 in title, abstract, and genes, and appeared in both sources
         SearchedPaper top = results.get(0);
-        assertEquals("10.1016/j.cell.2024.01.005", top.getDOI());
+        assertEquals("10.1016/j.cell.2024.01.005", top.getDoi());
         assertEquals("BRCA1 and TP53 Signaling in Breast Cancer!", top.getTitle());
         assertEquals("Expanded journal abstract analyzing BRCA1 and TP53 interplay in DNA repair.",
                 top.getPaperabstract());

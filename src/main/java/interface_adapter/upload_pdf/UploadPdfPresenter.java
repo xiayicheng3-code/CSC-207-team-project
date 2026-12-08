@@ -2,9 +2,17 @@ package interface_adapter.upload_pdf;
 
 import use_case.upload_pdf.UploadPdfOutputBoundary;
 
+/**
+ * Presenter for the upload PDF use case.
+ */
 public class UploadPdfPresenter implements UploadPdfOutputBoundary {
     private final UploadPdfViewModel viewModel;
 
+    /**
+     * Constructs an {@code UploadPdfPresenter} with the given view model.
+     *
+     * @param viewModel the view model to update with upload results
+     */
     public UploadPdfPresenter(UploadPdfViewModel viewModel) {
         this.viewModel = viewModel;
     }

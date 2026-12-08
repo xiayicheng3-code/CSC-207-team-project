@@ -2,11 +2,21 @@ package use_case.open_pdf;
 
 import entity.PdfFile;
 
+/**
+ * Interactor for validating ownership and opening a PDF from a user's library.
+ */
 public class OpenPdfInteractor implements OpenPdfInputBoundary {
     private final OpenPdfDataAccessInterface dataAccess;
     private final OpenPdfOutputBoundary outputBoundary;
     private final String userId;
 
+    /**
+     * Creates an open PDF interactor for the specified user.
+     *
+     * @param dataAccess the data access interface for PDF libraries and file paths
+     * @param outputBoundary the output boundary for presenting open PDF results
+     * @param userId the identifier of the current user
+     */
     public OpenPdfInteractor(OpenPdfDataAccessInterface dataAccess,
                              OpenPdfOutputBoundary outputBoundary,
                              String userId) {

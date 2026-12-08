@@ -22,6 +22,12 @@ public final class FileGeneGraphCache implements GeneGraphCacheInterface {
     private final Path file;
     private final InMemoryGeneGraphCache sessionCache;
 
+    /**
+     * Creates a file-backed gene graph cache paired with an in-memory session cache.
+     *
+     * @param file the path to the JSON snapshot file
+     * @param sessionCache the in-memory cache checked before reading from disk
+     */
     public FileGeneGraphCache(Path file, InMemoryGeneGraphCache sessionCache) {
         this.file = file.toAbsolutePath();
         this.sessionCache = sessionCache;

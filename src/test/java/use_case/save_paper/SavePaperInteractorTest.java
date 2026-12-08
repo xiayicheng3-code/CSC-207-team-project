@@ -1,14 +1,14 @@
 package use_case.save_paper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.PaperLibrary;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SavePaperInteractorTest {
     private static final String PAPER = "https://example.org/paper";
@@ -43,7 +43,7 @@ class SavePaperInteractorTest {
     @Test
     void failureDuplicatePaperTest() {
         library.savePaper(PAPER);
-        List<String> before = library.getSavedUrls();
+        final List<String> before = library.getSavedUrls();
 
         interactor.execute(new SavePaperInputData(PAPER));
 
@@ -56,7 +56,7 @@ class SavePaperInteractorTest {
     void failureInvalidLinkTest() {
         for (String url : new String[] {null, "", "   "}) {
             RecordingPresenter recorder = new RecordingPresenter();
-            List<String> before = library.getSavedUrls();
+            final List<String> before = library.getSavedUrls();
 
             new SavePaperInteractor(libraries, recorder, "alice")
                     .execute(new SavePaperInputData(url));

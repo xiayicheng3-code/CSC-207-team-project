@@ -29,6 +29,12 @@ public class UploadPdfView extends JPanel implements UploadPdfViewModelListener 
     private final UploadPdfViewModel viewModel;
     private final Supplier<List<PdfFile>> loadPdfs;
 
+    /**
+     * Creates the view for uploading PDF files and listing uploaded PDFs.
+     *
+     * @param viewModel the view model providing upload status feedback
+     * @param loadPdfs supplier returning the current user's uploaded PDFs
+     */
     public UploadPdfView(UploadPdfViewModel viewModel,
                          Supplier<List<PdfFile>> loadPdfs) {
         this.viewModel = viewModel;
@@ -68,6 +74,9 @@ public class UploadPdfView extends JPanel implements UploadPdfViewModelListener 
         pdfList.setCellRenderer(new PdfFileCellRenderer(paperUrlForPdf));
     }
 
+    /**
+     * Reloads the displayed list of uploaded PDFs from the supplier.
+     */
     public void refreshPdfs() {
         pdfs.clear();
         loadPdfs.get().forEach(pdfs::addElement);

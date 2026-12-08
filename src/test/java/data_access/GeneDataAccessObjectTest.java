@@ -1,16 +1,16 @@
 package data_access;
 
-import entity.Gene;
-import java.util.List;
-import java.util.Set;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import entity.Gene;
+import java.util.List;
+import java.util.Set;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class GeneDataAccessObjectTest {
 
@@ -47,7 +47,7 @@ class GeneDataAccessObjectTest {
 
     @Test
     void testUpdateGene() {
-        String originalId = tp53.getId();
+        final String originalId = tp53.getId();
 
         tp53.setName("P53");
         dao.save(tp53);

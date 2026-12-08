@@ -12,6 +12,13 @@ public class LoginInteractor implements LoginInputBoundary {
     private final LoginOutputBoundary presenter;
     private final PasswordService passwords;
 
+    /**
+     * Creates a login interactor with user storage, presenter, and password verification dependencies.
+     *
+     * @param users the user data access interface
+     * @param presenter the output boundary for presenting login results
+     * @param passwords the password service used to verify credentials
+     */
     public LoginInteractor(LoginUserDataAccessInterface users, LoginOutputBoundary presenter,
                            PasswordService passwords) {
         this.users = users;

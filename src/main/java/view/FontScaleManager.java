@@ -85,26 +85,57 @@ public class FontScaleManager {
         return (int) Math.round(currentScale * 100.0);
     }
 
+    /**
+     * Checks whether the current font scale can be increased further.
+     *
+     * @return {@code true} if the current scale is below {@link #MAX_SCALE}, {@code false} otherwise
+     */
     public boolean canIncrease() {
         return currentScale + 1e-6 < MAX_SCALE;
     }
 
+    /**
+     * Checks whether the current font scale can be decreased further.
+     *
+     * @return {@code true} if the current scale is above {@link #MIN_SCALE}, {@code false} otherwise
+     */
     public boolean canDecrease() {
         return currentScale - 1e-6 > MIN_SCALE;
     }
 
+    /**
+     * Increases the font scale by one step and applies it to the specified root containers or all open windows.
+     *
+     * @param roots optional root containers to rescale; if empty, all displayable windows are updated
+     */
     public void increaseFontSize(Container... roots) {
         setScale(currentScale + SCALE_STEP, roots);
     }
 
+    /**
+     * Decreases the font scale by one step and applies it to the specified root containers or all open windows.
+     *
+     * @param roots optional root containers to rescale; if empty, all displayable windows are updated
+     */
     public void decreaseFontSize(Container... roots) {
         setScale(currentScale - SCALE_STEP, roots);
     }
 
+    /**
+     * Resets the font scale to {@link #DEFAULT_SCALE} and applies it to the specified containers or all open windows.
+     *
+     * @param roots optional root containers to reset; if empty, all displayable windows are updated
+     */
     public void resetDefaultFontSize(Container... roots) {
         setScale(DEFAULT_SCALE, roots);
     }
 
+    /**
+     * Sets the font scale clamped to {@link #MIN_SCALE}..{@link #MAX_SCALE} and updates UI defaults and components.
+     *
+     * @param newScale the desired font scale factor
+     * @param roots optional root containers to rescale; if empty, all displayable windows are updated
+     */
     public void setScale(double newScale, Container... roots) {
         double previousScale = this.currentScale;
         double clamped = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
@@ -153,7 +184,7 @@ public class FontScaleManager {
      */
     public JMenu createSettingsMenu(Container root) {
         int shortcutMask = getMenuShortcutMaskSafe();
-        JMenu menu = new JMenu("Settings");
+        final JMenu menu = new JMenu("Settings");
 
         JMenuItem currentSizeItem = new JMenuItem("Font Size: " + getScalePercentage() + "%");
         currentSizeItem.setEnabled(false);

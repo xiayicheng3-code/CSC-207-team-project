@@ -18,6 +18,12 @@ public final class CommentsPresenter implements CommentOutputBoundary {
     private final CommentsViewModel model;
     private final CurrentUserProvider session;
 
+    /**
+     * Creates a presenter that formats comment output for the given view model and active session.
+     *
+     * @param model the view model to update
+     * @param session the provider of the currently signed-in username
+     */
     public CommentsPresenter(CommentsViewModel model, CurrentUserProvider session) {
         this.model = model;
         this.session = session;

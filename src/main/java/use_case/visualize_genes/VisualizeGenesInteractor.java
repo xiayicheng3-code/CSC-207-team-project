@@ -11,6 +11,13 @@ public final class VisualizeGenesInteractor implements VisualizeGenesInputBounda
     private final GeneGraphCacheInterface cache;
     private final VisualizeGenesOutputBoundary presenter;
 
+    /**
+     * Creates an interactor for loading, caching, and presenting a user's gene graph.
+     *
+     * @param source the primary data source for loading live gene graphs
+     * @param cache the snapshot cache used when the primary source is unavailable
+     * @param presenter the output boundary for visualization outcomes
+     */
     public VisualizeGenesInteractor(GeneGraphDataAccessInterface source, GeneGraphCacheInterface cache,
                                     VisualizeGenesOutputBoundary presenter) {
         this.source = Objects.requireNonNull(source);

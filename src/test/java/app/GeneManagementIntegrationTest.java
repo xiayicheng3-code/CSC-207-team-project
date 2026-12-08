@@ -1,5 +1,8 @@
 package app;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
 import data_access.GeneDataAccessObject;
 import data_access.GeneInteractionDataAccessObject;
 import entity.Gene;
@@ -18,9 +21,6 @@ import use_case.gene.GeneInteractionFactory;
 import use_case.gene.GeneInteractionInteractor;
 import use_case.gene.GeneInteractor;
 import view.GeneManagementView;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
 
 class GeneManagementIntegrationTest {
 

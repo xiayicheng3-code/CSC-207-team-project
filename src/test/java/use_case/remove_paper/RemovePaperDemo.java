@@ -16,7 +16,15 @@ import use_case.save_paper.SavePaperInteractor;
 import use_case.view_saved_papers.ViewSavedPapersInteractor;
 import view.ViewSavedPapersView;
 
+/**
+ * Manual demo launching the saved papers view preloaded with sample papers to test paper removal.
+ */
 public class RemovePaperDemo {
+    /**
+     * Launches the remove-paper demo window on the Swing event dispatch thread.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             String userId = "demo-user";

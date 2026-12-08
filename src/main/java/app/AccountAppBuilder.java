@@ -31,7 +31,6 @@ import view.LoginView;
 import view.SignupView;
 import view.ViewManager;
 
-
 /**
  * Connects the account screens and provides the workspace for the signed-in user.
  * The account screens and navigation adapt the course's
@@ -41,11 +40,25 @@ public final class AccountAppBuilder {
     private final JPanel screens = new JPanel(new CardLayout());
     private final FontScaleManager fontScaleManager = new FontScaleManager();
 
+    /**
+     * Creates an account app builder with no signed-in workspace component.
+     *
+     * @param users the user data access object
+     * @param passwords the password hashing and verification service
+     */
     public AccountAppBuilder(FileUserDataAccessObject users, PasswordService passwords) {
         this(users, passwords, null, username -> {
         });
     }
 
+    /**
+     * Creates an account app builder with a workspace shown to signed-in users.
+     *
+     * @param users the user data access object
+     * @param passwords the password hashing and verification service
+     * @param workspace the workspace component displayed after login, or {@code null}
+     * @param onSessionChanged callback invoked with the active username when the session changes
+     */
     public AccountAppBuilder(FileUserDataAccessObject users, PasswordService passwords,
                              JComponent workspace, Consumer<String> onSessionChanged) {
         ViewManagerModel navigation = new ViewManagerModel();
@@ -112,6 +125,11 @@ public final class AccountAppBuilder {
         frame.setJMenuBar(fontScaleManager.createMenuBar(frame));
     }
 
+    /**
+     * Builds and configures the main application frame containing the account screens.
+     *
+     * @return the configured application window
+     */
     public JFrame build() {
         JFrame frame = new JFrame("Research Paper Manager");
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

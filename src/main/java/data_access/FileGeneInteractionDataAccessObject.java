@@ -7,6 +7,9 @@ import java.nio.file.Path;
 import org.json.JSONArray;
 import use_case.gene.GeneDataAccessInterface;
 
+/**
+ * File-backed gene interaction data access object that persists interactions as JSON.
+ */
 public class FileGeneInteractionDataAccessObject
         extends GeneInteractionDataAccessObject {
 
@@ -17,6 +20,12 @@ public class FileGeneInteractionDataAccessObject
     private final GeneInteractionMapper mapper =
             new GeneInteractionMapper();
 
+    /**
+     * Creates a file-backed gene interaction data access object and loads existing records.
+     *
+     * @param filePath the path to the JSON file storing gene interaction records
+     * @param geneDAO the gene data access object used to resolve gene references
+     */
     public FileGeneInteractionDataAccessObject(
             Path filePath,
             GeneDataAccessInterface geneDAO) {
@@ -48,7 +57,7 @@ public class FileGeneInteractionDataAccessObject
         for (GeneInteraction interaction :
                 getAllInteractions()) {
 
-            array.put(mapper.toJSON(interaction));
+            array.put(mapper.toJson(interaction));
         }
 
         try {
@@ -77,7 +86,7 @@ public class FileGeneInteractionDataAccessObject
             for (int i = 0; i < array.length(); i++) {
 
                 GeneInteraction interaction =
-                        mapper.fromJSON(
+                        mapper.fromJson(
                                 array.getJSONObject(i),
                                 geneDAO);
 

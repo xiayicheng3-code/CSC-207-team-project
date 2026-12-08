@@ -1,15 +1,15 @@
 package use_case.remove_paper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.PaperLibrary;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RemovePaperInteractorTest {
     private static final String PAPER = "https://example.org/paper";
@@ -47,7 +47,7 @@ class RemovePaperInteractorTest {
     @Test
     void failureMissingPaperTest() {
         library.removePaper(PAPER);
-        List<String> before = library.getSavedUrls();
+        final List<String> before = library.getSavedUrls();
 
         interactor.execute(new RemovePaperInputData(PAPER));
 
@@ -60,7 +60,7 @@ class RemovePaperInteractorTest {
     void failureInvalidLinkTest() {
         for (String url : new String[] {null, "", "   "}) {
             RecordingPresenter recorder = new RecordingPresenter();
-            List<String> before = library.getSavedUrls();
+            final List<String> before = library.getSavedUrls();
 
             new RemovePaperInteractor(libraries, recorder, "alice")
                     .execute(new RemovePaperInputData(url));

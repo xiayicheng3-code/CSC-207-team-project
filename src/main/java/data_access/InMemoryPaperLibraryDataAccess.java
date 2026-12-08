@@ -8,6 +8,9 @@ import use_case.remove_paper.RemovePaperDataAccessInterface;
 import use_case.save_paper.SavePaperDataAccessInterface;
 import use_case.view_saved_papers.ViewSavedPapersDataAccessInterface;
 
+/**
+ * In-memory data access object storing each user's {@link PaperLibrary} keyed by user ID.
+ */
 public class InMemoryPaperLibraryDataAccess implements SavePaperDataAccessInterface, RemovePaperDataAccessInterface,
         OrganizePaperDataAccessInterface, ViewSavedPapersDataAccessInterface,
         use_case.view_papers_by_gene.ViewPapersByGeneDataAccessInterface {

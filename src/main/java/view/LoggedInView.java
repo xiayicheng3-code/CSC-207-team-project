@@ -23,6 +23,13 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     private final JButton logout = new JButton("Log out");
     private LogoutController controller;
 
+    /**
+     * Creates the signed-in view showing the active user header, logout control, and optional workspace component.
+     *
+     * @param model the view model tracking the signed-in session state
+     * @param workspace the main workspace component to display, or {@code null} for a standalone summary form
+     * @param onSessionChanged callback invoked when the signed-in session state changes
+     */
     public LoggedInView(LoggedInViewModel model, JComponent workspace, Runnable onSessionChanged) {
         super(new BorderLayout());
         this.model = model;

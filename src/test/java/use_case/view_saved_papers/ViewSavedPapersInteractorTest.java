@@ -1,13 +1,13 @@
 package use_case.view_saved_papers;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.PaperLibrary;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ViewSavedPapersInteractorTest {
     @Test
@@ -52,7 +52,7 @@ class ViewSavedPapersInteractorTest {
         ViewSavedPapersInteractor interactor = new ViewSavedPapersInteractor(libraries, presenter, "alice");
         interactor.execute();
         assertNotNull(presenter.outputData);
-        ViewSavedPapersOutputData original = presenter.outputData;
+        final ViewSavedPapersOutputData original = presenter.outputData;
         library.removePaper("paper");
 
         interactor.execute();

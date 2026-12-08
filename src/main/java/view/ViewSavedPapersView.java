@@ -33,6 +33,9 @@ import javax.swing.JScrollPane;
 import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 
+/**
+ * Swing view displaying the user's saved papers, their attached PDFs, and actions to open or remove them.
+ */
 public class ViewSavedPapersView extends JPanel implements ViewSavedPapersViewModelListener {
     /**
      * Width of the PDF column.
@@ -55,6 +58,11 @@ public class ViewSavedPapersView extends JPanel implements ViewSavedPapersViewMo
     private Function<String, String> pdfIdForPaper = url -> null;
     private Function<String, String> pdfNameForPaper = url -> null;
 
+    /**
+     * Creates the saved papers view bound to the given view model.
+     *
+     * @param viewModel the view model holding the user's saved paper URLs and status messages
+     */
     public ViewSavedPapersView(ViewSavedPapersViewModel viewModel) {
         this.viewModel = viewModel;
         viewModel.addListener(this);
@@ -105,12 +113,23 @@ public class ViewSavedPapersView extends JPanel implements ViewSavedPapersViewMo
         stateChanged();
     }
 
+    /**
+     * Sets the controller used to refresh saved papers and enables the refresh button.
+     *
+     * @param controller the controller executing the view-saved-papers use case
+     */
     public void setViewSavedPapersController(ViewSavedPapersController controller) {
         this.controller = controller;
         refreshButton.setEnabled(true);
         updateButtons();
     }
 
+    /**
+     * Connects the remove-paper controller and view model so saved papers can be deleted from the library.
+     *
+     * @param removeController the controller executing the remove-paper use case
+     * @param removeModel the view model providing removal status messages
+     */
     public void connectRemovePaper(RemovePaperController removeController, RemovePaperViewModel removeModel) {
         this.removeController = removeController;
         updateButtons();
@@ -160,10 +179,22 @@ public class ViewSavedPapersView extends JPanel implements ViewSavedPapersViewMo
         }
     }
 
+    /**
+     * Displays the context menu for a saved paper at the given coordinates within the paper list.
+     *
+     * @param menu the popup menu to display
+     * @param x the horizontal coordinate relative to the paper list
+     * @param y the vertical coordinate relative to the paper list
+     */
     protected void showPaperMenu(JPopupMenu menu, int x, int y) {
         menu.show(paperList, x, y);
     }
 
+    /**
+     * Displays a dialog showing the outcome message of a remove-paper action.
+     *
+     * @param message the status or error message to display
+     */
     protected void showRemoveMessage(String message) {
         JOptionPane.showMessageDialog(this, message, "Remove Paper", JOptionPane.INFORMATION_MESSAGE);
     }
@@ -271,7 +302,7 @@ public class ViewSavedPapersView extends JPanel implements ViewSavedPapersViewMo
                                                       int index, boolean selected, boolean focused) {
             final String pdfName = pdfNameForPaper.apply(url);
             paperLabel.setText(" " + url);
-            pdfLabel.setText(pdfName == null ? "\u2014" : pdfName);
+            pdfLabel.setText(pdfName == null ? "—" : pdfName);
             setBackground(selected ? list.getSelectionBackground() : list.getBackground());
             paperLabel.setForeground(selected ? list.getSelectionForeground() : list.getForeground());
             pdfLabel.setForeground(selected ? list.getSelectionForeground() : list.getForeground());

@@ -1,5 +1,9 @@
 package data_access;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import entity.SearchedPaper;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -14,10 +18,6 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PubMedDataAccessObjectTest {
     private static final MediaType JSON_MEDIA_TYPE = MediaType.get("application/json; charset=utf-8");
@@ -103,7 +103,7 @@ class PubMedDataAccessObjectTest {
         assertEquals("Gene_Proteins", requestedUrls.get(1).queryParameter("type"));
 
         SearchedPaper first = papers.get(0);
-        assertEquals("10.1016/j.celrep.2023.113339", first.getDOI());
+        assertEquals("10.1016/j.celrep.2023.113339", first.getDoi());
         assertEquals("BRCA1 and TP53 interplay in DNA repair", first.getTitle());
         assertEquals("Smith J, Jones A.", first.getAuthors());
         assertEquals("Background We studied BRCA1 & TP53.", first.getPaperabstract());
@@ -111,7 +111,7 @@ class PubMedDataAccessObjectTest {
         assertEquals(Arrays.asList("BRCA1", "TP53"), first.getGenes());
 
         SearchedPaper second = papers.get(1);
-        assertEquals("", second.getDOI());
+        assertEquals("", second.getDoi());
         assertEquals("EGFR signaling overview", second.getTitle());
         assertEquals("Doe Jane, Lee Kai", second.getAuthors());
         assertEquals("EGFR regulates proliferation.", second.getPaperabstract());

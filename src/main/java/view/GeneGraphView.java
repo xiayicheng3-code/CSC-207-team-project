@@ -49,18 +49,21 @@ public class GeneGraphView extends JPanel implements VisualizeGenesPresenter.Vie
     private final Diagram diagram = new Diagram();
     private GeneGraph graph;
 
+    /**
+     * Creates a read-only gene graph view with gene inspection controls, diagram canvas, and relationship list.
+     */
     public GeneGraphView() {
         super(new BorderLayout(6, 6));
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         status.setName("graph.status");
         JPanel header = new JPanel(new BorderLayout(6, 4));
         header.add(status, BorderLayout.NORTH);
-        JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEADING, 4, 0));
         JLabel geneLabel = new JLabel("Inspect gene");
         geneLabel.setLabelFor(genes);
         genes.setName("graph.genes");
         genes.setEnabled(false);
         genes.addActionListener(event -> showGeneDetails());
+        JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEADING, 4, 0));
         controls.add(geneLabel);
         controls.add(genes);
         header.add(controls, BorderLayout.CENTER);
@@ -89,7 +92,7 @@ public class GeneGraphView extends JPanel implements VisualizeGenesPresenter.Vie
         for (int index : relationships.getSelectedIndices()) {
             selectedEdges.add(graph.getEdges().get(index).getId());
         }
-        GeneGraph.Node previousGene = selectedGene();
+        final GeneGraph.Node previousGene = selectedGene();
         graph = snapshot;
         rows.clear();
         edgeGroups.clear();

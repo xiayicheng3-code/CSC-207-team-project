@@ -1,5 +1,8 @@
 package use_case.gene;
 
+/**
+ * Input data for modifying an existing gene interaction.
+ */
 public class EditGeneInteractionInputData {
 
     private final String id;
@@ -7,6 +10,14 @@ public class EditGeneInteractionInputData {
     private final boolean directed;
     private final String description;
 
+    /**
+     * Creates input data for editing a gene interaction.
+     *
+     * @param id unique identifier of the interaction to edit
+     * @param relationshipName updated relationship label
+     * @param directed whether the interaction is directed
+     * @param description updated textual description of the interaction
+     */
     public EditGeneInteractionInputData(
             String id,
             String relationshipName,

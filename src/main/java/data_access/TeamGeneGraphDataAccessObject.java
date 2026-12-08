@@ -20,6 +20,12 @@ public final class TeamGeneGraphDataAccessObject implements GeneGraphDataAccessI
     private final Function<String, List<Gene>> genesForUser;
     private final Function<String, List<GeneInteraction>> interactionsForUser;
 
+    /**
+     * Creates a gene graph data access object backed by user-scoped gene and interaction providers.
+     *
+     * @param genesForUser function returning the authorized genes for a given username
+     * @param interactionsForUser function returning the authorized gene interactions for a given username
+     */
     public TeamGeneGraphDataAccessObject(Function<String, List<Gene>> genesForUser,
                                          Function<String, List<GeneInteraction>> interactionsForUser) {
         this.genesForUser = Objects.requireNonNull(genesForUser);

@@ -22,10 +22,18 @@ public class LoginViewModel {
         this.state = state;
     }
 
+    /**
+     * Registers a listener to be notified when the login view model state changes.
+     *
+     * @param listener the listener to register
+     */
     public void addListener(LoginViewModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Notifies all registered listeners that the login view model state has changed.
+     */
     public void notifyStateChanged() {
         for (LoginViewModelListener listener : listeners) {
             listener.stateChanged();

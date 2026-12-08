@@ -1,5 +1,10 @@
 package interface_adapter.search_paper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import entity.SearchedPaper;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -8,11 +13,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import use_case.search_paper.SearchPaperInputData;
 import use_case.search_paper.SearchPaperOutputData;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SearchPaperAdapterTest {
 

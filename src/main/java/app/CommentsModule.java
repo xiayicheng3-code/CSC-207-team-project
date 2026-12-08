@@ -22,6 +22,15 @@ public final class CommentsModule {
     private CommentsModule() {
     }
 
+    /**
+     * Creates a comments view bound to the current user's session for the specified paper.
+     *
+     * @param comments the comment data access object
+     * @param session provider for the currently signed-in user
+     * @param paper metadata for the paper whose discussion is shown
+     * @param confirmation predicate used to confirm destructive actions such as deletion
+     * @return the configured comments view
+     */
     public static CommentsView create(CommentDataAccessInterface comments, CurrentUserProvider session,
                                       PaperDetails paper, Predicate<String> confirmation) {
         String viewer = session.getCurrentUsername();

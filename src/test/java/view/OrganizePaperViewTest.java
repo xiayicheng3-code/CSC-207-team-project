@@ -1,5 +1,9 @@
 package view;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.GeneDataAccessObject;
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.Gene;
@@ -19,10 +23,6 @@ import javax.swing.JList;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
 import use_case.organize_paper.OrganizePaperInteractor;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OrganizePaperViewTest {
     @Test

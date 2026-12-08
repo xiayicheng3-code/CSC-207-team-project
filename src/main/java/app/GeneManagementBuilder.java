@@ -15,6 +15,9 @@ import use_case.gene.GeneInteractor;
 import use_case.gene.GenePaperReferenceDataAccessInterface;
 import view.GeneManagementView;
 
+/**
+ * Assembles the gene management view along with its use cases, presenters, and controllers.
+ */
 public class GeneManagementBuilder {
 
     private final GeneDataAccessInterface geneDAO;
@@ -31,6 +34,13 @@ public class GeneManagementBuilder {
 
     private GeneManagementView view;
 
+    /**
+     * Creates a builder for the gene management view with the required data access objects.
+     *
+     * @param geneDAO the gene data access object
+     * @param interactionDAO the gene interaction data access object
+     * @param paperReferenceDAO the paper reference data access object
+     */
     public GeneManagementBuilder(
             GeneDataAccessInterface geneDAO,
             GeneInteractionDataAccessInterface interactionDAO,
@@ -41,6 +51,11 @@ public class GeneManagementBuilder {
         this.paperReferenceDAO = paperReferenceDAO;
     }
 
+    /**
+     * Builds and initializes the gene management view, returning the cached instance if already built.
+     *
+     * @return the assembled gene management view
+     */
     public GeneManagementView build() {
 
         if (view != null) {

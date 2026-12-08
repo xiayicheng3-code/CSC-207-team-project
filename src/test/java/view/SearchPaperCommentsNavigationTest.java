@@ -1,5 +1,10 @@
 package view;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import interface_adapter.search_paper.SearchPaperState;
 import interface_adapter.search_paper.SearchPaperState.PaperEntry;
 import interface_adapter.search_paper.SearchPaperViewModel;
@@ -11,11 +16,6 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SearchPaperCommentsNavigationTest {
     private PaperEntry paper(String title, String link, String gene) {

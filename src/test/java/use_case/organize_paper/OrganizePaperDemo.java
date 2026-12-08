@@ -7,7 +7,15 @@ import java.util.Set;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+/**
+ * Manual demo launching the personal library UI preloaded with sample genes for organizing papers.
+ */
 public class OrganizePaperDemo {
+    /**
+     * Launches the organize-paper demo window on the Swing event dispatch thread.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             // Demo fixtures only; production receives the collection managed by story 3.1.

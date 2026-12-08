@@ -15,5 +15,10 @@ public interface LoginUserDataAccessInterface {
      */
     User get(String username);
 
+    /**
+     * Sets the currently authenticated username for the active session.
+     *
+     * @param name the authenticated username, or null to clear the session
+     */
     void setCurrentUsername(String name);
 }

@@ -15,7 +15,7 @@ import javax.swing.JPopupMenu;
 public class PdfMenuView extends JPanel {
     public static final String VIEW_NAME = "PDF Tools";
 
-    private final JButton pdfButton = new JButton("PDF \u25BE");
+    private final JButton pdfButton = new JButton("PDF ▾");
     private final JPopupMenu menu = new JPopupMenu();
     private final CardLayout cards = new CardLayout();
     private final JPanel screens = new JPanel(cards);
@@ -23,6 +23,9 @@ public class PdfMenuView extends JPanel {
     private Runnable refreshCurrent = () -> {
     };
 
+    /**
+     * Creates the PDF menu view with a dropdown switcher and card container for PDF screens.
+     */
     public PdfMenuView() {
         setLayout(new BorderLayout());
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));

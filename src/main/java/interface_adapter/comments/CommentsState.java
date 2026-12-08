@@ -14,6 +14,16 @@ public final class CommentsState {
     private final String selectedId;
     private final String message;
 
+    /**
+     * Creates an immutable comments presentation state.
+     *
+     * @param viewer the username viewing the comments
+     * @param paperId the identifier of the paper being viewed
+     * @param visibility the active comment visibility filter
+     * @param entries the formatted comment entries to display
+     * @param selectedId the identifier of the currently selected comment, or {@code null}
+     * @param message the status message to display, or {@code null}
+     */
     public CommentsState(
             String viewer,
             String paperId,
@@ -63,6 +73,15 @@ public final class CommentsState {
         private final boolean editable;
         private final String rowText;
 
+        /**
+         * Creates a display entry for a single comment.
+         *
+         * @param id the unique identifier of the comment
+         * @param author the username of the comment author
+         * @param text the full text of the comment
+         * @param editable whether the current viewer can edit this comment
+         * @param rowText the formatted summary text shown in the comment list
+         */
         public Entry(String id, String author, String text, boolean editable, String rowText) {
             this.id = id;
             this.author = author;

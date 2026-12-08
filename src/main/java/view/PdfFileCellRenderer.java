@@ -21,6 +21,8 @@ public class PdfFileCellRenderer extends DefaultListCellRenderer {
     }
 
     /**
+     * Creates a renderer that appends the associated paper URL for each PDF when available.
+     *
      * @param paperUrlForPdf gives the url of the paper a PDF is attached to, or null
      */
     public PdfFileCellRenderer(Function<String, String> paperUrlForPdf) {
@@ -34,7 +36,7 @@ public class PdfFileCellRenderer extends DefaultListCellRenderer {
         String text = pdf.getFileName();
         String paperUrl = paperUrlForPdf.apply(pdf.getId());
         if (paperUrl != null) {
-            text = text + "  \u2192  " + paperUrl;
+            text = text + "  →  " + paperUrl;
         }
         return super.getListCellRendererComponent(list, text, index, selected, focused);
     }

@@ -2,11 +2,21 @@ package use_case.associate_pdf_to_paper;
 
 import entity.PdfLibrary;
 
+/**
+ * Interactor that validates and attaches a library PDF to a saved paper for a specific user.
+ */
 public class AssociatePdfToPaperInteractor implements AssociatePdfToPaperInputBoundary {
     private final AssociatePdfToPaperDataAccessInterface dataAccess;
     private final AssociatePdfToPaperOutputBoundary outputBoundary;
     private final String userId;
 
+    /**
+     * Creates an interactor for associating PDFs with papers for the given user.
+     *
+     * @param dataAccess gateway used to load paper and PDF libraries and persist changes
+     * @param outputBoundary presenter notified of success or validation failures
+     * @param userId identifier of the owning user
+     */
     public AssociatePdfToPaperInteractor(AssociatePdfToPaperDataAccessInterface dataAccess,
                                          AssociatePdfToPaperOutputBoundary outputBoundary,
                                          String userId) {

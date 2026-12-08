@@ -89,10 +89,21 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
     private List<PaperEntry> allCurrentResults = new ArrayList<>();
     private boolean updatingGeneCombo = false;
 
+    /**
+     * Creates a paper search view bound to the given view model without an initial controller.
+     *
+     * @param viewModel the view model holding search results, filters, and status state
+     */
     public SearchPaperView(SearchPaperViewModel viewModel) {
         this(viewModel, null);
     }
 
+    /**
+     * Creates a paper search view bound to the given view model and search controller.
+     *
+     * @param viewModel the view model holding search results, filters, and status state
+     * @param controller the controller invoked to execute paper searches, or {@code null} if wired later
+     */
     public SearchPaperView(SearchPaperViewModel viewModel, SearchPaperController controller) {
         this.viewModel = viewModel;
         this.controller = controller;
@@ -110,12 +121,23 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         this.controller = controller;
     }
 
+    /**
+     * Configures the callback invoked when the user opens comments for the selected paper.
+     *
+     * @param navigator consumer receiving the selected paper entry, or {@code null} to hide the comments button
+     */
     public void setCommentsNavigator(Consumer<PaperEntry> navigator) {
         commentsNavigator = navigator;
         commentsButton.setVisible(navigator != null);
         updateCommentsButton();
     }
 
+    /**
+     * Connects the save-paper controller and view model so users can save search results to their library.
+     *
+     * @param controller the controller that executes the save-paper use case
+     * @param saveModel the view model providing feedback messages after save operations
+     */
     public void connectSavePaper(SavePaperController controller, SavePaperViewModel saveModel) {
         this.saveController = controller;
         saveModel.addListener(() -> {
@@ -127,10 +149,22 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         updateSavePaperButton();
     }
 
+    /**
+     * Displays a dialog showing the outcome message of a save-paper action.
+     *
+     * @param message the status or error message to display
+     */
     protected void showSaveMessage(String message) {
         JOptionPane.showMessageDialog(this, message, "Save Paper", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Displays the context menu for a paper row at the given coordinates within the results table.
+     *
+     * @param menu the popup menu to display
+     * @param x the horizontal coordinate relative to the results table
+     * @param y the vertical coordinate relative to the results table
+     */
     protected void showPaperMenu(JPopupMenu menu, int x, int y) {
         menu.show(resultsTable, x, y);
     }
@@ -272,11 +306,11 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         JPanel filterAndStatusRow = new JPanel(new BorderLayout(12, 4));
         filterAndStatusRow.setAlignmentX(LEFT_ALIGNMENT);
 
-        JPanel statusLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
         statusLabel.setForeground(STATUS_COLOR);
         loadingBar.setIndeterminate(true);
         loadingBar.setPreferredSize(new Dimension(110, 14));
         loadingBar.setVisible(false);
+        JPanel statusLeft = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
         statusLeft.add(statusLabel);
         statusLeft.add(loadingBar);
 
@@ -342,11 +376,11 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
         JScrollPane abstractScroll = new JScrollPane(detailAbstractArea);
         abstractScroll.setBorder(BorderFactory.createTitledBorder("Abstract"));
 
-        // Reserve both rows so narrow panels and enlarged fonts cannot clip wrapped actions.
-        JPanel actionRow = new JPanel(new java.awt.GridLayout(2, 2, 8, 6));
         openLinkButton.setEnabled(false);
         copyLinkButton.setEnabled(false);
         savePaperButton.setEnabled(false);
+        // Reserve both rows so narrow panels and enlarged fonts cannot clip wrapped actions.
+        JPanel actionRow = new JPanel(new java.awt.GridLayout(2, 2, 8, 6));
         actionRow.add(openLinkButton);
         actionRow.add(copyLinkButton);
         actionRow.add(savePaperButton);

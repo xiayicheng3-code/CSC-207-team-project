@@ -1,5 +1,8 @@
 package view;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import interface_adapter.search_paper.SearchPaperState.PaperEntry;
 import interface_adapter.search_paper.SearchPaperViewModel;
 import java.awt.Component;
@@ -10,9 +13,6 @@ import java.util.List;
 import javax.swing.JSplitPane;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class SearchPaperSplitLayoutTest {
 

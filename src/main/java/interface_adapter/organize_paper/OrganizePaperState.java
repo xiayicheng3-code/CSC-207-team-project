@@ -3,6 +3,9 @@ package interface_adapter.organize_paper;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * State for the OrganizePaper View Model, storing paper tags, gene names, and a status message.
+ */
 public class OrganizePaperState {
     private Map<String, List<String>> paperTags = Map.of();
     private Map<String, String> geneNames = Map.of();

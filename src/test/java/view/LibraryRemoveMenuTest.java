@@ -1,5 +1,11 @@
 package view;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.PaperLibrary;
 import interface_adapter.remove_paper.RemovePaperController;
@@ -23,12 +29,6 @@ import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
 import use_case.remove_paper.RemovePaperInteractor;
 import use_case.view_saved_papers.ViewSavedPapersInteractor;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LibraryRemoveMenuTest {
     static class TestView extends ViewSavedPapersView {
@@ -113,6 +113,7 @@ class LibraryRemoveMenuTest {
             assertFalse(find(f.view, JButton.class, "Open Paper").isEnabled());
         });
     }
+
     @Test
     void deleteButtonRemovesSelectionAndDisablesWithoutSelection() throws Exception {
         SwingUtilities.invokeAndWait(() -> {

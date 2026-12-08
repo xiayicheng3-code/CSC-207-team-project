@@ -15,6 +15,14 @@ public class ViewPapersByGeneInteractor implements ViewPapersByGeneInputBoundary
     private final ViewPapersByGeneOutputBoundary presenter;
     private final String userId;
 
+    /**
+     * Creates an interactor for filtering a user's saved papers by gene name.
+     *
+     * @param libraries the data access gateway for loading paper libraries
+     * @param genes the data access gateway for resolving gene names and orthologs
+     * @param presenter the output boundary for presenting filtered paper results
+     * @param userId the identifier of the current user
+     */
     public ViewPapersByGeneInteractor(ViewPapersByGeneDataAccessInterface libraries,
                                       GeneDataAccessInterface genes,
                                       ViewPapersByGeneOutputBoundary presenter, String userId) {

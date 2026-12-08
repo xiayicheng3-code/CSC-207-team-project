@@ -2,16 +2,25 @@ package use_case.upload_pdf;
 
 import entity.PdfFile;
 import entity.PdfLibrary;
-
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/**
+ * Interactor for the Upload PDF use case that validates, stores, and registers PDFs in a user's library.
+ */
 public class UploadPdfInteractor implements UploadPdfInputBoundary {
     private final UploadPdfDataAccessInterface dataAccess;
     private final UploadPdfOutputBoundary outputBoundary;
     private final String userId;
 
+    /**
+     * Creates an upload PDF interactor for a specific user.
+     *
+     * @param dataAccess the data access gateway for storing files and PDF libraries
+     * @param outputBoundary the presenter for upload outcomes
+     * @param userId the identifier of the user uploading PDFs
+     */
     public UploadPdfInteractor(UploadPdfDataAccessInterface dataAccess,
                                UploadPdfOutputBoundary outputBoundary,
                                String userId) {

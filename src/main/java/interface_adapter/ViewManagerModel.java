@@ -21,10 +21,18 @@ public class ViewManagerModel {
         this.currentViewName = currentViewName;
     }
 
+    /**
+     * Registers a listener to be notified when the active view changes.
+     *
+     * @param listener the listener to register
+     */
     public void addListener(ViewManagerModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Notifies all registered listeners that the active view has changed.
+     */
     public void notifyViewChanged() {
         for (ViewManagerModelListener listener : listeners) {
             listener.viewChanged();

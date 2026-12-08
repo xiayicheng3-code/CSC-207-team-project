@@ -2,11 +2,21 @@ package use_case.remove_paper;
 
 import entity.PaperLibrary;
 
+/**
+ * Interactor for removing a saved paper from a user's paper library.
+ */
 public class RemovePaperInteractor implements RemovePaperInputBoundary {
     private final RemovePaperDataAccessInterface dataAccess;
     private final RemovePaperOutputBoundary outputBoundary;
     private final String userId;
 
+    /**
+     * Creates a remove paper interactor for the specified user.
+     *
+     * @param dataAccess the data access interface for paper libraries
+     * @param outputBoundary the output boundary for presenting removal results
+     * @param userId the identifier of the current user
+     */
     public RemovePaperInteractor(RemovePaperDataAccessInterface dataAccess,
                                  RemovePaperOutputBoundary outputBoundary,
                                  String userId) {

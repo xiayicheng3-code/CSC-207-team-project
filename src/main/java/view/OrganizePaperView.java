@@ -34,6 +34,11 @@ public class OrganizePaperView extends JPanel implements OrganizePaperViewModelL
     private final JButton addTags = new JButton("Add gene tags");
     private OrganizePaperController controller;
 
+    /**
+     * Creates the view for organizing saved papers by attaching gene tags.
+     *
+     * @param viewModel the view model holding saved papers, available genes, and status messages
+     */
     public OrganizePaperView(OrganizePaperViewModel viewModel) {
         this.viewModel = viewModel;
         viewModel.addListener(this);

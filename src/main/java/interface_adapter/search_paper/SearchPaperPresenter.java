@@ -13,6 +13,11 @@ import use_case.search_paper.SearchPaperOutputData;
 public class SearchPaperPresenter implements SearchPaperOutputBoundary {
     private final SearchPaperViewModel searchPaperViewModel;
 
+    /**
+     * Constructs a {@code SearchPaperPresenter} with the given view model.
+     *
+     * @param searchPaperViewModel the view model to update with search results
+     */
     public SearchPaperPresenter(SearchPaperViewModel searchPaperViewModel) {
         this.searchPaperViewModel = searchPaperViewModel;
     }
@@ -59,7 +64,7 @@ public class SearchPaperPresenter implements SearchPaperOutputBoundary {
         String link = paper.getLink() == null ? "" : paper.getLink();
         String sourceLabel = inferSourceLabel(link);
         return new SearchPaperState.PaperEntry(
-                paper.getDOI(),
+                paper.getDoi(),
                 paper.getTitle(),
                 paper.getAuthors(),
                 paper.getPaperabstract(),

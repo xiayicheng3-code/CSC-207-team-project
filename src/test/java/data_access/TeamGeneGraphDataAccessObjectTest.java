@@ -1,5 +1,11 @@
 package data_access;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import entity.Gene;
 import entity.GeneGraph;
 import entity.GeneInteraction;
@@ -12,12 +18,6 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.Test;
 import use_case.visualize_genes.GeneGraphStorageException;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TeamGeneGraphDataAccessObjectTest {
     @Test
@@ -83,8 +83,8 @@ class TeamGeneGraphDataAccessObjectTest {
         });
 
         GeneGraph aliceGraph = source.loadForUser("Alice");
-        GeneGraph bobGraph = source.loadForUser("Bob");
-        GeneGraph newAccountGraph = source.loadForUser("NewAccount");
+        final GeneGraph bobGraph = source.loadForUser("Bob");
+        final GeneGraph newAccountGraph = source.loadForUser("NewAccount");
         assertEquals(List.of("Alice", "Bob", "NewAccount"), geneRequests);
         assertEquals(geneRequests, interactionRequests);
         assertEquals("alice:gene", aliceGraph.getNodes().get(0).getId());
@@ -133,7 +133,7 @@ class TeamGeneGraphDataAccessObjectTest {
     void malformedCollectionsAndDanglingOrDuplicateRelationshipsAreRejected() {
         Gene first = gene("first");
         Gene second = gene("second");
-        GeneInteraction link = new GeneInteraction("link", first, second, "Recorded link", false, "");
+        final GeneInteraction link = new GeneInteraction("link", first, second, "Recorded link", false, "");
         assertInvalid(null, List.of());
         assertInvalid(List.of(first), null);
         assertInvalid(Arrays.asList(first, null), List.of());

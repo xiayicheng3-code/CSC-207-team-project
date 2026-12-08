@@ -5,7 +5,15 @@ import interface_adapter.save_paper.SavePaperController;
 import interface_adapter.save_paper.SavePaperPresenter;
 import interface_adapter.save_paper.SavePaperViewModel;
 
+/**
+ * Console demo exercising the save-paper use case with duplicate-save handling.
+ */
 public class SavePaperDemo {
+    /**
+     * Saves a sample paper URL twice and prints the resulting status messages to standard output.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         var dao = new InMemoryPaperLibraryDataAccess();
         var viewModel = new SavePaperViewModel();

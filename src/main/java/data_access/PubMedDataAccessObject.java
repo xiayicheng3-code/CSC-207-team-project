@@ -36,14 +36,29 @@ public class PubMedDataAccessObject extends AbstractPaperDataAccessObject {
     private final ThreadLocal<Map<SearchedPaper, ArticleLookupMetadata>> pendingLookups =
             ThreadLocal.withInitial(IdentityHashMap::new);
 
+    /**
+     * Creates a PubMed data access object using the default HTTP client and Europe PMC endpoints.
+     */
     public PubMedDataAccessObject() {
         this(new OkHttpClient(), DEFAULT_SEARCH_API_URL, DEFAULT_ANNOTATIONS_API_URL);
     }
 
+    /**
+     * Creates a PubMed data access object using the given HTTP client and default Europe PMC endpoints.
+     *
+     * @param okHttpClient the HTTP client used to perform API requests
+     */
     public PubMedDataAccessObject(OkHttpClient okHttpClient) {
         this(okHttpClient, DEFAULT_SEARCH_API_URL, DEFAULT_ANNOTATIONS_API_URL);
     }
 
+    /**
+     * Creates a PubMed data access object with custom HTTP client and Europe PMC endpoint URLs.
+     *
+     * @param okHttpClient the HTTP client used to perform API requests
+     * @param searchApiUrl the Europe PMC search API endpoint URL
+     * @param annotationsApiUrl the Europe PMC annotations API endpoint URL
+     */
     public PubMedDataAccessObject(OkHttpClient okHttpClient, String searchApiUrl, String annotationsApiUrl) {
         super(okHttpClient);
         this.searchApiUrl = searchApiUrl;
@@ -151,12 +166,6 @@ public class PubMedDataAccessObject extends AbstractPaperDataAccessObject {
     }
 
     private ParsedPaper parsePaperItem(JSONObject item) {
-        String doi = item.optString("doi", "").trim();
-        String title = cleanText(item.optString("title", ""));
-        String authors = extractAuthors(item);
-        String paperAbstract = cleanText(item.optString("abstractText", ""));
-        String link = buildPaperLink(item, doi);
-
         String source = item.optString("source", "").trim();
         String id = item.optString("id", "").trim();
         String pmid = item.optString("pmid", "").trim();
@@ -192,6 +201,11 @@ public class PubMedDataAccessObject extends AbstractPaperDataAccessObject {
             }
         }
 
+        final String doi = item.optString("doi", "").trim();
+        final String title = cleanText(item.optString("title", ""));
+        final String authors = extractAuthors(item);
+        final String paperAbstract = cleanText(item.optString("abstractText", ""));
+        final String link = buildPaperLink(item, doi);
         SearchedPaper paper = new SearchedPaper(doi, title, authors, paperAbstract, new ArrayList<>(), link);
         ArticleLookupMetadata metadata = new ArticleLookupMetadata(primaryAnnotationId, lookupKeys);
         return new ParsedPaper(paper, metadata);
@@ -448,12 +462,18 @@ public class PubMedDataAccessObject extends AbstractPaperDataAccessObject {
         }
     }
 
+    /**
+     * Runs a sample Europe PMC paper search and prints the results to standard output.
+     *
+     * @param args command-line arguments (unused)
+     * @throws Exception if the search or annotation request fails
+     */
     public static void main(String[] args) throws Exception {
         PubMedDataAccessObject dao = new PubMedDataAccessObject();
         ArrayList<SearchedPaper> papers = dao.searchPaper("BRCA1", 3);
         for (SearchedPaper paper : papers) {
             System.out.println("Title: " + paper.getTitle());
-            System.out.println("DOI: " + paper.getDOI());
+            System.out.println("DOI: " + paper.getDoi());
             System.out.println("Authors: " + paper.getAuthors());
             System.out.println("Link: " + paper.getLink());
             System.out.println("Genes: " + paper.getGenes());

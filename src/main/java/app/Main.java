@@ -8,7 +8,15 @@ import javax.swing.SwingUtilities;
 import use_case.AccountStorageException;
 import view.FontScaleManager;
 
+/**
+ * Entry point for the Personal Paper Library application.
+ */
 public class Main {
+    /**
+     * Launches the Personal Paper Library Swing application.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         FontScaleManager.configureNativeMenuBar("Personal Paper Library");
         SwingUtilities.invokeLater(() -> {

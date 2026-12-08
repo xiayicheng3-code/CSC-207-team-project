@@ -49,10 +49,21 @@ public class AppBuilder {
     private ViewSavedPapersView viewSavedPapersView;
     private GeneWorkspace geneWorkspace;
 
+    /**
+     * Creates an application builder for the given user using the default gene workspace.
+     *
+     * @param userId the identifier of the active user
+     */
     public AppBuilder(String userId) {
         this(userId, null);
     }
 
+    /**
+     * Creates an application builder for the given user and gene data access object.
+     *
+     * @param userId the identifier of the active user
+     * @param genes the gene data access object, or {@code null} to use the default gene workspace
+     */
     public AppBuilder(String userId, GeneDataAccessInterface genes) {
         this(userId, genes, new InMemoryPaperLibraryDataAccess());
     }
@@ -95,12 +106,22 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Adds the organize-paper view as a tab in the application.
+     *
+     * @return this builder for method chaining
+     */
     public AppBuilder addOrganizePaperView() {
         organizeView = new OrganizePaperView(organizeViewModel);
         views.addTab(OrganizePaperViewModel.VIEW_NAME, organizeView);
         return this;
     }
 
+    /**
+     * Wires the organize-paper use case and registers refresh listeners for its tab.
+     *
+     * @return this builder for method chaining
+     */
     public AppBuilder addOrganizePaperUseCase() {
         final OrganizePaperController controller = new OrganizePaperController(new OrganizePaperInputBoundary() {
             @Override
@@ -141,12 +162,22 @@ public class AppBuilder {
         }
     }
 
+    /**
+     * Adds the view-saved-papers view as a tab in the application.
+     *
+     * @return this builder for method chaining
+     */
     public AppBuilder addViewSavedPapersView() {
         viewSavedPapersView = new ViewSavedPapersView(viewSavedPapersViewModel);
         views.addTab(ViewSavedPapersViewModel.VIEW_NAME, viewSavedPapersView);
         return this;
     }
 
+    /**
+     * Wires the view-saved-papers and view-papers-by-gene use cases to the saved papers view.
+     *
+     * @return this builder for method chaining
+     */
     public AppBuilder addViewSavedPapersUseCase() {
         final ViewSavedPapersPresenter presenter = new ViewSavedPapersPresenter(viewSavedPapersViewModel);
         final ViewSavedPapersInteractor interactor = new ViewSavedPapersInteractor(dataAccess, presenter, userId);
@@ -175,6 +206,11 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Connects the remove-paper use case to the saved papers view.
+     *
+     * @return this builder for method chaining
+     */
     public AppBuilder addLibraryRemovalUseCase() {
         final RemovePaperViewModel model = new RemovePaperViewModel();
         final RemovePaperController controller = new RemovePaperController(
@@ -216,6 +252,11 @@ public class AppBuilder {
         return views;
     }
 
+    /**
+     * Builds the main application frame with the assembled tabs and font scale menu bar.
+     *
+     * @return the configured application window
+     */
     public JFrame build() {
         final JFrame application = new JFrame("Personal Paper Library");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

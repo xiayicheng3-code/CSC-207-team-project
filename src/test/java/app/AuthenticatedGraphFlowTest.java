@@ -1,5 +1,11 @@
 package app;
 
+import static app.SwingTestComponents.find;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.FileGeneDataAccessObject;
 import data_access.FileGeneInteractionDataAccessObject;
 import data_access.FileUserDataAccessObject;
@@ -34,12 +40,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.TitledBorder;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
-import static app.SwingTestComponents.find;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AuthenticatedGraphFlowTest {
     @TempDir

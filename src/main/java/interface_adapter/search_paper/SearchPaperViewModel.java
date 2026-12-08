@@ -29,18 +29,36 @@ public class SearchPaperViewModel {
         this.state = state == null ? new SearchPaperState() : state;
     }
 
+    /**
+     * Notifies property change listeners that the state property has changed.
+     */
     public void firePropertyChanged() {
         support.firePropertyChange(STATE_PROPERTY, null, this.state);
     }
 
+    /**
+     * Notifies property change listeners that the specified property has changed.
+     *
+     * @param propertyName the name of the property that changed
+     */
     public void firePropertyChanged(String propertyName) {
         support.firePropertyChange(propertyName, null, this.state);
     }
 
+    /**
+     * Registers a listener to receive property change events from this view model.
+     *
+     * @param listener the property change listener to add
+     */
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         support.addPropertyChangeListener(listener);
     }
 
+    /**
+     * Unregisters a previously registered property change listener.
+     *
+     * @param listener the property change listener to remove
+     */
     public void removePropertyChangeListener(PropertyChangeListener listener) {
         support.removePropertyChangeListener(listener);
     }

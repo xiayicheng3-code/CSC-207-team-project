@@ -1,5 +1,9 @@
 package app;
 
+import static app.SwingTestComponents.find;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import data_access.InMemoryPaperLibraryDataAccess;
 import data_access.InMemoryPdfLibraryDataAccess;
 import entity.PaperLibrary;
@@ -15,10 +19,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import view.UploadPdfView;
 import view.ViewSavedPapersView;
-
-import static app.SwingTestComponents.find;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class AccountPdfLibraryTest {
     private static final String PAPER = "https://example.org/shared-paper";

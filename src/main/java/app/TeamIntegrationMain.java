@@ -11,6 +11,11 @@ import java.nio.file.Path;
  * Connects login and logout to the team's workspace.
  */
 public final class TeamIntegrationMain {
+    /**
+     * Launches the integrated application by delegating to {@link Main#main(String[])}.
+     *
+     * @param args command-line arguments forwarded to {@link Main#main(String[])}
+     */
     public static void main(String[] args) {
         Main.main(args);
     }

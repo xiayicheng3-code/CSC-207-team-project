@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Locale;
 import use_case.gene.GeneDataAccessInterface;
 
+/**
+ * In-memory implementation of {@link GeneDataAccessInterface} storing genes in a list.
+ */
 public class GeneDataAccessObject implements GeneDataAccessInterface {
 
     private final List<Gene> genes = new ArrayList<>();

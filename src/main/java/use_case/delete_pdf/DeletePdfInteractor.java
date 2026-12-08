@@ -2,11 +2,21 @@ package use_case.delete_pdf;
 
 import entity.PdfLibrary;
 
+/**
+ * Interactor that removes a PDF from a user's PDF library and deletes its stored file.
+ */
 public class DeletePdfInteractor implements DeletePdfInputBoundary {
     private final DeletePdfDataAccessInterface dataAccess;
     private final DeletePdfOutputBoundary outputBoundary;
     private final String userId;
 
+    /**
+     * Creates an interactor for deleting PDFs belonging to the given user.
+     *
+     * @param dataAccess gateway used to load and save the PDF library and delete stored files
+     * @param outputBoundary presenter notified of success or validation failures
+     * @param userId identifier of the owning user
+     */
     public DeletePdfInteractor(DeletePdfDataAccessInterface dataAccess,
                                DeletePdfOutputBoundary outputBoundary,
                                String userId) {

@@ -1,5 +1,7 @@
 package interface_adapter.gene;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import entity.Gene;
 import entity.GeneInteraction;
 import java.beans.PropertyChangeListener;
@@ -8,8 +10,6 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import use_case.gene.GeneInteractionOutputData;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class GeneInteractionPresenterTest {
 

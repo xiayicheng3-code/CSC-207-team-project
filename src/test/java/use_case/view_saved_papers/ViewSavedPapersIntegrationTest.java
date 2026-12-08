@@ -1,5 +1,9 @@
 package use_case.view_saved_papers;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.PaperLibrary;
 import interface_adapter.view_saved_papers.ViewSavedPapersController;
@@ -13,10 +17,6 @@ import javax.swing.JList;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
 import view.ViewSavedPapersView;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ViewSavedPapersIntegrationTest {
     @Test
@@ -67,7 +67,7 @@ class ViewSavedPapersIntegrationTest {
             controller.execute();
             JList<?> list = find(view, JList.class, null);
             JButton open = find(view, JButton.class, "Open Paper");
-            JButton refresh = find(view, JButton.class, "Refresh");
+            final JButton refresh = find(view, JButton.class, "Refresh");
             assertEquals(0, list.getModel().getSize());
             assertFalse(open.isEnabled());
             library.savePaper("https://example.org/paper");

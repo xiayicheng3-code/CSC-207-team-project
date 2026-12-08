@@ -14,6 +14,13 @@ public class ViewManager implements ViewManagerModelListener {
     private final CardLayout layout;
     private final ViewManagerModel model;
 
+    /**
+     * Creates a view manager that switches cards in the given container when the active view changes.
+     *
+     * @param views the container panel holding registered view cards
+     * @param layout the {@link CardLayout} controlling which view card is visible
+     * @param model the view manager model broadcasting active view changes
+     */
     public ViewManager(JPanel views, CardLayout layout, ViewManagerModel model) {
         this.views = views;
         this.layout = layout;

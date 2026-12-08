@@ -28,6 +28,9 @@ import javax.swing.ListSelectionModel;
 import use_case.gene.GeneInteractionOutputData.InteractionInfo;
 import use_case.gene.GeneOutputData.GeneInfo;
 
+/**
+ * Swing view for managing genes, their orthologs, and interactions between genes.
+ */
 public class GeneManagementView extends JPanel
         implements PropertyChangeListener {
 
@@ -56,6 +59,14 @@ public class GeneManagementView extends JPanel
 
     private List<GeneInfo> allGenes = List.of();
 
+    /**
+     * Creates the gene management view and registers it as a listener on the gene and interaction view models.
+     *
+     * @param geneController the controller handling gene CRUD and search operations
+     * @param interactionController the controller handling gene interaction CRUD operations
+     * @param geneViewModel the view model holding gene state
+     * @param interactionViewModel the view model holding gene interaction state
+     */
     public GeneManagementView(
             GeneController geneController,
             GeneInteractionController interactionController,
@@ -92,11 +103,11 @@ public class GeneManagementView extends JPanel
                 BorderFactory.createTitledBorder("Genes"));
 
         JButton searchButton = new JButton("Search");
-        JButton showAllButton = new JButton("Show All");
+        final JButton showAllButton = new JButton("Show All");
 
         JButton addButton = new JButton("Add");
-        JButton editButton = new JButton("Edit");
-        JButton deleteButton = new JButton("Delete");
+        final JButton editButton = new JButton("Edit");
+        final JButton deleteButton = new JButton("Delete");
 
         JPanel searchPanel = new JPanel(new BorderLayout());
 
@@ -319,10 +330,10 @@ public class GeneManagementView extends JPanel
             geneNames[i] = availableGenes.get(i).getName();
         }
 
-        JComboBox<String> leftSelector =
+        final JComboBox<String> leftSelector =
                 new JComboBox<>(geneNames);
 
-        JComboBox<String> rightSelector =
+        final JComboBox<String> rightSelector =
                 new JComboBox<>(geneNames);
 
         String[] types = {
@@ -336,7 +347,7 @@ public class GeneManagementView extends JPanel
                 new JComboBox<>(types);
 
         JTextField customNameField = new JTextField();
-        JTextField descriptionField = new JTextField();
+        final JTextField descriptionField = new JTextField();
 
         JCheckBox directedBox =
                 new JCheckBox("Directed", true);
@@ -582,6 +593,9 @@ public class GeneManagementView extends JPanel
         }
     }
 
+    /**
+     * Clears the search box and reloads all genes and gene interactions from the controllers.
+     */
     public void refreshData() {
 
         searchField.setText("");
@@ -593,6 +607,9 @@ public class GeneManagementView extends JPanel
         interactionController.getAllInteractions();
     }
 
+    /**
+     * Unregisters this view from both the gene and interaction view models.
+     */
     public void detachListeners() {
 
         geneViewModel.removePropertyChangeListener(this);

@@ -6,8 +6,16 @@ import java.nio.file.Path;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+/**
+ * Standalone entry point that launches the gene management workspace in a demo window.
+ */
 public class GeneManagementDemo {
 
+    /**
+     * Launches the standalone gene management demo application on the Swing event dispatch thread.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

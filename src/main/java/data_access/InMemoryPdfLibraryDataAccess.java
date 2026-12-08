@@ -19,6 +19,11 @@ public class InMemoryPdfLibraryDataAccess implements UploadPdfDataAccessInterfac
     private final Map<String, PdfLibrary> libraries = new HashMap<>();
     private final Map<String, String> filePaths = new HashMap<>();
 
+    /**
+     * Creates an in-memory PDF library data access object linked to the given paper library store.
+     *
+     * @param paperLibraryDataAccess the shared paper library data access object
+     */
     public InMemoryPdfLibraryDataAccess(InMemoryPaperLibraryDataAccess paperLibraryDataAccess) {
         this.paperLibraryDataAccess = paperLibraryDataAccess;
     }

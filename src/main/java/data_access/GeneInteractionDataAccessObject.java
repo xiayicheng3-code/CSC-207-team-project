@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import use_case.gene.GeneInteractionDataAccessInterface;
 
+/**
+ * In-memory implementation of {@link GeneInteractionDataAccessInterface} storing gene interactions in a list.
+ */
 public class GeneInteractionDataAccessObject
         implements GeneInteractionDataAccessInterface {
 

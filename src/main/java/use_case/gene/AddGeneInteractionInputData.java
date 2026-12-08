@@ -1,5 +1,8 @@
 package use_case.gene;
 
+/**
+ * Input data for creating a new interaction between two genes.
+ */
 public class AddGeneInteractionInputData {
 
     private final String leftGeneId;
@@ -9,6 +12,16 @@ public class AddGeneInteractionInputData {
     private final boolean directed;
     private final String description;
 
+    /**
+     * Creates input data for adding a gene interaction.
+     *
+     * @param leftGeneId identifier of the source or first gene
+     * @param rightGeneId identifier of the target or second gene
+     * @param type preset interaction type identifier, or custom type indicator
+     * @param relationshipName display label for custom relationships
+     * @param directed whether the interaction has a direction from left to right
+     * @param description optional textual description of the interaction
+     */
     public AddGeneInteractionInputData(
             String leftGeneId,
             String rightGeneId,

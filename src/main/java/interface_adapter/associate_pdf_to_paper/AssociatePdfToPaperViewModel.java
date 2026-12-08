@@ -19,10 +19,18 @@ public class AssociatePdfToPaperViewModel {
         this.state = state;
     }
 
+    /**
+     * Registers a listener to be notified when the view model state changes.
+     *
+     * @param listener the listener to register
+     */
     public void addListener(AssociatePdfToPaperViewModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Notifies all registered listeners that the view model state has changed.
+     */
     public void notifyStateChanged() {
         for (AssociatePdfToPaperViewModelListener listener : listeners) {
             listener.stateChanged();

@@ -44,11 +44,22 @@ public class PdfManagementBuilder {
 
     private PdfMenuView view;
 
+    /**
+     * Creates a builder for the PDF management screens for a specific user.
+     *
+     * @param pdfDataAccess the PDF library data access object
+     * @param userId the identifier of the active user
+     */
     public PdfManagementBuilder(InMemoryPdfLibraryDataAccess pdfDataAccess, String userId) {
         this.pdfDataAccess = pdfDataAccess;
         this.userId = userId;
     }
 
+    /**
+     * Builds the PDF management menu view containing all PDF screens, reusing the instance if already built.
+     *
+     * @return the assembled PDF menu view
+     */
     public PdfMenuView build() {
 
         if (view != null) {
@@ -68,16 +79,16 @@ public class PdfManagementBuilder {
                 new AssociatePdfToPaperInteractor(pdfDataAccess, associatePresenter, userId);
         OpenPdfInteractor openInteractor =
                 new OpenPdfInteractor(pdfDataAccess, openPresenter, userId);
-        DeletePdfInteractor deleteInteractor =
+        final DeletePdfInteractor deleteInteractor =
                 new DeletePdfInteractor(pdfDataAccess, deletePresenter, userId);
 
         // 3. Controllers
-        OpenPdfController openController = new OpenPdfController(openInteractor);
+        final OpenPdfController openController = new OpenPdfController(openInteractor);
 
         // Which paper each PDF is attached to, and the reverse, so the views can show it
         Function<String, String> paperUrlForPdf =
                 pdfId -> pdfDataAccess.loadPdfLibrary(userId).getPaperUrlForPdf(pdfId);
-        Function<String, String> pdfIdForPaper =
+        final Function<String, String> pdfIdForPaper =
                 paperUrl -> pdfDataAccess.loadPdfLibrary(userId).getPdfIdForPaper(paperUrl);
 
         // 4. Views, each given its controller

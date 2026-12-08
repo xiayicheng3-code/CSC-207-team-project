@@ -3,6 +3,9 @@ package entity;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a research paper with its title, authors, URL, and associated gene tags.
+ */
 public class Paper {
 
     private final String title;
@@ -10,6 +13,15 @@ public class Paper {
     private final String url;
     private final List<String> genes;
 
+    /**
+     * Creates a paper entity with validated metadata and initial gene tags.
+     *
+     * @param title the title of the paper
+     * @param authors the list of paper authors
+     * @param url the URL associated with the paper
+     * @param genes the initial list of gene tags
+     * @throws IllegalArgumentException if {@code title} is blank, either list is {@code null}, or a gene tag is blank
+     */
     public Paper(String title, List<String> authors,
                  String url, List<String> genes) {
         if (title == null || title.trim().isEmpty()) {
@@ -46,6 +58,12 @@ public class Paper {
         return new ArrayList<>(genes);
     }
 
+    /**
+     * Adds a gene tag to this paper if it is not already present.
+     *
+     * @param gene the gene tag to add
+     * @throws IllegalArgumentException if {@code gene} is {@code null} or blank
+     */
     public void addGene(String gene) {
         if (gene == null || gene.trim().isEmpty()) {
             throw new IllegalArgumentException("Gene tag cannot be empty");
@@ -56,6 +74,11 @@ public class Paper {
         }
     }
 
+    /**
+     * Removes a gene tag from this paper if present.
+     *
+     * @param gene the gene tag to remove
+     */
     public void removeGene(String gene) {
         genes.remove(gene);
     }

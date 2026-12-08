@@ -1,5 +1,8 @@
 package interface_adapter.signup;
 
+/**
+ * Listener interface for receiving state change notifications from {@link SignupViewModel}.
+ */
 public interface SignupViewModelListener {
 
     /**

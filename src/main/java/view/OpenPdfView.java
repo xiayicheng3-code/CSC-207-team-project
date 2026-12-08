@@ -31,6 +31,12 @@ public class OpenPdfView extends JPanel implements OpenPdfViewModelListener {
     private final OpenPdfViewModel viewModel;
     private final Supplier<List<PdfFile>> loadPdfs;
 
+    /**
+     * Creates the view for browsing and opening uploaded PDF files.
+     *
+     * @param viewModel the view model providing file paths and error messages when opening a PDF
+     * @param loadPdfs supplier returning the current user's uploaded PDFs
+     */
     public OpenPdfView(OpenPdfViewModel viewModel,
                        Supplier<List<PdfFile>> loadPdfs) {
         this.viewModel = viewModel;
@@ -84,6 +90,9 @@ public class OpenPdfView extends JPanel implements OpenPdfViewModelListener {
         pdfList.setCellRenderer(new PdfFileCellRenderer(paperUrlForPdf));
     }
 
+    /**
+     * Reloads the displayed list of uploaded PDFs from the supplier.
+     */
     public void refreshPdfs() {
         pdfs.clear();
         loadPdfs.get().forEach(pdfs::addElement);

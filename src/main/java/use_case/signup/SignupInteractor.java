@@ -14,6 +14,14 @@ public class SignupInteractor implements SignupInputBoundary {
     private final UserFactory factory;
     private final PasswordService passwords;
 
+    /**
+     * Creates a signup interactor with its required persistence, presentation, and hashing collaborators.
+     *
+     * @param users the user account data access gateway
+     * @param presenter the output boundary for signup responses
+     * @param factory the factory used to construct user entities
+     * @param passwords the service used to hash user passwords
+     */
     public SignupInteractor(SignupUserDataAccessInterface users, SignupOutputBoundary presenter,
                             UserFactory factory, PasswordService passwords) {
         this.users = users;

@@ -35,26 +35,52 @@ public class PersonalLibraryAppBuilder {
     private final ViewSavedPapersViewModel viewSavedPapersViewModel = new ViewSavedPapersViewModel();
     private ViewSavedPapersView viewSavedPapersView;
 
+    /**
+     * Creates a personal library app builder for the given user with an in-memory gene store.
+     *
+     * @param userId the identifier of the active user
+     */
     public PersonalLibraryAppBuilder(String userId) {
         this(userId, new GeneDataAccessObject());
     }
 
+    /**
+     * Creates a personal library app builder for the given user and gene data access object.
+     *
+     * @param userId the identifier of the active user
+     * @param geneDataAccess the gene data access object
+     */
     public PersonalLibraryAppBuilder(String userId, GeneDataAccessInterface geneDataAccess) {
         this.userId = userId;
         this.geneDataAccess = geneDataAccess;
     }
 
+    /**
+     * Adds the paper search view as a tab in the personal library window.
+     *
+     * @return this builder for method chaining
+     */
     public PersonalLibraryAppBuilder addSearchPaperView() {
         views.addTab("Search Papers", SearchPaperApp.createSearchPaperUseCaseView(dataAccess, userId));
         return this;
     }
 
+    /**
+     * Adds the organize-paper view as a tab in the personal library window.
+     *
+     * @return this builder for method chaining
+     */
     public PersonalLibraryAppBuilder addOrganizePaperView() {
         organizeView = new OrganizePaperView(organizeViewModel);
         views.addTab(OrganizePaperViewModel.VIEW_NAME, organizeView);
         return this;
     }
 
+    /**
+     * Wires the organize-paper use case to its view and refreshes it when the tab is selected.
+     *
+     * @return this builder for method chaining
+     */
     public PersonalLibraryAppBuilder addOrganizePaperUseCase() {
         final OrganizePaperPresenter presenter = new OrganizePaperPresenter(organizeViewModel);
         final OrganizePaperInteractor interactor = new OrganizePaperInteractor(
@@ -70,12 +96,22 @@ public class PersonalLibraryAppBuilder {
         return this;
     }
 
+    /**
+     * Adds the view-saved-papers view as a tab in the personal library window.
+     *
+     * @return this builder for method chaining
+     */
     public PersonalLibraryAppBuilder addViewSavedPapersView() {
         viewSavedPapersView = new ViewSavedPapersView(viewSavedPapersViewModel);
         views.addTab(ViewSavedPapersViewModel.VIEW_NAME, viewSavedPapersView);
         return this;
     }
 
+    /**
+     * Wires the view-saved-papers and view-papers-by-gene use cases to the saved papers view.
+     *
+     * @return this builder for method chaining
+     */
     public PersonalLibraryAppBuilder addViewSavedPapersUseCase() {
         final ViewSavedPapersPresenter presenter = new ViewSavedPapersPresenter(viewSavedPapersViewModel);
         final ViewSavedPapersInteractor interactor = new ViewSavedPapersInteractor(dataAccess, presenter, userId);
@@ -104,6 +140,11 @@ public class PersonalLibraryAppBuilder {
         return this;
     }
 
+    /**
+     * Connects the remove-paper use case to the saved papers view.
+     *
+     * @return this builder for method chaining
+     */
     public PersonalLibraryAppBuilder addLibraryRemovalUseCase() {
         final RemovePaperViewModel model = new RemovePaperViewModel();
         final RemovePaperController controller = new RemovePaperController(
@@ -112,6 +153,11 @@ public class PersonalLibraryAppBuilder {
         return this;
     }
 
+    /**
+     * Builds the main application frame with the configured tabs and font scale menu bar.
+     *
+     * @return the configured application window
+     */
     public JFrame build() {
         final JFrame application = new JFrame("Personal Paper Library");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

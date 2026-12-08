@@ -10,6 +10,14 @@ public final class PaperDetails {
     private final String title;
     private final String abstractText;
 
+    /**
+     * Creates paper details with a non-blank identifier, title, and abstract text.
+     *
+     * @param id the stable identifier of the paper
+     * @param title the title of the paper
+     * @param abstractText the abstract text of the paper
+     * @throws IllegalArgumentException if {@code id} is blank
+     */
     public PaperDetails(String id, String title, String abstractText) {
         this.id = Objects.requireNonNull(id);
         this.title = Objects.requireNonNull(title);

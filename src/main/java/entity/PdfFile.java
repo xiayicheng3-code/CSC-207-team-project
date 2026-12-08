@@ -3,11 +3,9 @@ package entity;
 import java.time.LocalDateTime;
 
 /**
- * Entity: PdfFile
- * Represents one PDF user has uploaded
- * Stores information about the file (name, size, owner, date)
- * <p>
- * Used by: UploadPdf, AssociatePdfToPaper, OpenPdf, DeletePdf
+ * Represents a PDF file uploaded by a user, including its name, size, owner, and upload timestamp.
+ *
+ * <p>Used by UploadPdf, AssociatePdfToPaper, OpenPdf, and DeletePdf use cases.
  */
 public class PdfFile {
     public static final long MAX_SIZE_BYTES = 50L * 1024 * 1024; // 50 MB Max Size
@@ -18,7 +16,16 @@ public class PdfFile {
     private final long sizeBytes;
     private final LocalDateTime uploadedAt;
 
-    // Constructor
+    /**
+     * Creates a validated PDF file entity.
+     *
+     * @param id the unique PDF identifier
+     * @param ownerId the identifier of the owning user
+     * @param fileName the name of the uploaded PDF file
+     * @param sizeBytes the file size in bytes
+     * @param uploadedAt the timestamp when the PDF was uploaded
+     * @throws IllegalArgumentException if the file is not a PDF or exceeds the allowed size limit
+     */
     public PdfFile(String id, String ownerId, String fileName, long sizeBytes, LocalDateTime uploadedAt) {
         // Check Business Rules
         if (!isPdf(fileName)) {
@@ -35,41 +42,31 @@ public class PdfFile {
     }
 
     /**
-     * Business Rules:
-     * - isPdf() checks if file ends with .pdf and returns true if it does
-     * - isWithinSizeLimit() checks if file is within the 50MB size limit
-     * - belongsTo() checks if PDF belongs to the user, which is 4.3
-     * /**
-     * * Business Rules:
-     * * - isPdf() checks if file ends with .pdf and returns true if it does
-     * * - isWithinSizeLimit() checks if file is within the 50MB size limit
-     * * - belongsTo() checks if PDF belongs to the user, which is 4.3
-     * *
-     * * Getter methods:
-     * * - getId()
-     * * - getOwnerId()
-     * * - getFileName()
-     * * - getSizeBytes()
-     * * - getUploadedAt()
-     * <p>
-     * Getter methods:
-     * - getId()
-     * - getOwnerId()
-     * - getFileName()
-     * - getSizeBytes()
-     * - getUploadedAt()
+     * Checks whether the given file name has a {@code .pdf} extension.
+     *
+     * @param fileName the file name to check
+     * @return {@code true} if the file name ends with {@code .pdf}, case-insensitively
      */
-    // Check if file is a PDF file
     public static boolean isPdf(String fileName) {
         return fileName != null && fileName.toLowerCase().endsWith(".pdf");
     }
 
-    // Check if PDF file is within size limit
+    /**
+     * Checks whether the given file size is positive and within the maximum allowed limit.
+     *
+     * @param sizeBytes the file size in bytes
+     * @return {@code true} if {@code sizeBytes} is greater than zero and at most {@link #MAX_SIZE_BYTES}
+     */
     public static boolean isWithinSizeLimit(long sizeBytes) {
         return sizeBytes > 0 && sizeBytes <= MAX_SIZE_BYTES;
     }
 
-    // Checks if the PDF file belongs to the User
+    /**
+     * Checks whether this PDF file is owned by the specified user.
+     *
+     * @param userId the user identifier to compare against the file owner
+     * @return {@code true} if this PDF belongs to {@code userId}, {@code false} otherwise
+     */
     public boolean belongsTo(String userId) {
         return ownerId.equals(userId);
     }

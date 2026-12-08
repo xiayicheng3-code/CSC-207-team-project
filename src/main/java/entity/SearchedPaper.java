@@ -3,22 +3,35 @@ package entity;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a paper returned from an external search before it is saved as a {@link Paper}.
+ */
 public class SearchedPaper {
-    private String DOI;
+    private String doi;
     private String title;
     private String authors;
     private String paperabstract;
     private ArrayList<String> genes;
     private String link;
 
+    /**
+     * Creates a searched paper record from search result fields.
+     *
+     * @param doi the digital object identifier of the paper
+     * @param title the paper title
+     * @param authors the comma-separated author string
+     * @param paperabstract the abstract text of the paper
+     * @param genes the list of gene tags extracted for the paper
+     * @param link the direct URL to the paper
+     */
     public SearchedPaper(
-            String DOI,
+            String doi,
             String title,
             String authors,
             String paperabstract,
             ArrayList<String> genes,
             String link) {
-        this.DOI = DOI;
+        this.doi = doi;
         this.title = title;
         this.authors = authors;
         this.paperabstract = paperabstract;
@@ -26,8 +39,8 @@ public class SearchedPaper {
         this.link = link;
     }
 
-    public String getDOI() {
-        return DOI;
+    public String getDoi() {
+        return doi;
     }
 
     public String getTitle() {
@@ -54,7 +67,7 @@ public class SearchedPaper {
      * Converts this transient search result into a persistent {@link Paper} domain entity.
      */
     public Paper createPaper() {
-        String resolvedTitle = (title == null || title.trim().isEmpty())
+        final String resolvedTitle = (title == null || title.trim().isEmpty())
                 ? "(Untitled Paper)"
                 : title.trim();
 
@@ -71,8 +84,8 @@ public class SearchedPaper {
         String resolvedUrl = "";
         if (link != null && !link.trim().isEmpty()) {
             resolvedUrl = link.trim();
-        } else if (DOI != null && !DOI.trim().isEmpty()) {
-            resolvedUrl = "https://doi.org/" + DOI.trim();
+        } else if (doi != null && !doi.trim().isEmpty()) {
+            resolvedUrl = "https://doi.org/" + doi.trim();
         }
 
         List<String> cleanGenes = new ArrayList<>();

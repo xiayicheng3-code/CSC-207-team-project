@@ -2,6 +2,9 @@ package interface_adapter.view_saved_papers;
 
 import java.util.List;
 
+/**
+ * State for the ViewSavedPapers View Model, storing saved paper URLs and a status message.
+ */
 public class ViewSavedPapersState {
     private List<String> savedUrls = List.of();
     private String message = "";

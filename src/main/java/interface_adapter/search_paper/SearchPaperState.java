@@ -15,9 +15,17 @@ public class SearchPaperState {
     private String statusMessage = "Enter a gene, keyword, or paper title to search arXiv and Europe PMC.";
     private List<PaperEntry> results = new ArrayList<>();
 
+    /**
+     * Constructs a new {@code SearchPaperState} with default values.
+     */
     public SearchPaperState() {
     }
 
+    /**
+     * Constructs a copy of the given {@code SearchPaperState}.
+     *
+     * @param copy the state instance to copy from
+     */
     public SearchPaperState(SearchPaperState copy) {
         this.query = copy.query;
         this.maxCount = copy.maxCount;
@@ -87,6 +95,17 @@ public class SearchPaperState {
         private final String link;
         private final String sourceLabel;
 
+        /**
+         * Constructs an immutable {@code PaperEntry} for display in the search results view.
+         *
+         * @param doi the paper DOI
+         * @param title the paper title
+         * @param authors the paper authors
+         * @param paperAbstract the paper abstract text
+         * @param genes the list of genes associated with the paper
+         * @param link the external URL to the paper
+         * @param sourceLabel the display label for the paper source
+         */
         public PaperEntry(
                 String doi,
                 String title,

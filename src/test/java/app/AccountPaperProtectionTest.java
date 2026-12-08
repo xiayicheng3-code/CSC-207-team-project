@@ -1,5 +1,10 @@
 package app;
 
+import static app.SwingTestComponents.find;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.FileGeneDataAccessObject;
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.Gene;
@@ -26,11 +31,6 @@ import use_case.remove_paper.RemovePaperInteractor;
 import use_case.save_paper.SavePaperInputData;
 import use_case.save_paper.SavePaperInteractor;
 import view.GeneManagementView;
-
-import static app.SwingTestComponents.find;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AccountPaperProtectionTest {
     @TempDir

@@ -1,5 +1,9 @@
 package view;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import entity.GeneGraph;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -16,10 +20,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GeneGraphViewTest {
     @Test
@@ -65,7 +65,7 @@ class GeneGraphViewTest {
                     new GeneGraph.Edge("other", "right", "bottom", "unrelated", false));
             view.showGraph(new GeneGraph("Graph", "", false, nodes, edges), "");
             JComponent diagram = diagram(view);
-            BufferedImage allGenes = render(diagram);
+            final BufferedImage allGenes = render(diagram);
             diagram.dispatchEvent(new MouseEvent(diagram, MouseEvent.MOUSE_CLICKED, 0L, 0,
                     150, 60, 1, false, MouseEvent.BUTTON1));
             assertEquals(1, ((JComboBox<?>) named(view, "graph.genes")).getSelectedIndex());

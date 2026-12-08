@@ -3,6 +3,9 @@ package use_case.gene;
 import entity.Gene;
 import entity.GeneInteraction;
 
+/**
+ * Interactor for adding, editing, deleting, and retrieving gene interactions.
+ */
 public class GeneInteractionInteractor
         implements GeneInteractionInputBoundary {
 
@@ -11,6 +14,14 @@ public class GeneInteractionInteractor
     private final GeneInteractionFactory factory;
     private final GeneInteractionOutputBoundary presenter;
 
+    /**
+     * Creates a gene interaction interactor with its required dependencies.
+     *
+     * @param geneDAO the data access interface for genes
+     * @param interactionDAO the data access interface for gene interactions
+     * @param factory the factory used to construct gene interactions
+     * @param presenter the output boundary for presenting interaction results
+     */
     public GeneInteractionInteractor(
             GeneDataAccessInterface geneDAO,
             GeneInteractionDataAccessInterface interactionDAO,

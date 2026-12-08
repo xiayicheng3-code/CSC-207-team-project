@@ -12,6 +12,12 @@ public class OrganizePaperOutputData {
     private final Map<String, List<String>> paperTags;
     private final Map<String, String> geneNames;
 
+    /**
+     * Creates immutable output data for the paper organization view.
+     *
+     * @param paperTags a mapping from saved paper URLs to their associated gene IDs
+     * @param geneNames a mapping from gene IDs to display names
+     */
     public OrganizePaperOutputData(Map<String, List<String>> paperTags,
                                    Map<String, String> geneNames) {
         final Map<String, List<String>> tags = new LinkedHashMap<>();

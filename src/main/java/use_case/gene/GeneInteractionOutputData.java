@@ -1,16 +1,25 @@
 package use_case.gene;
 
 import entity.GeneInteraction;
-
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Output data for the gene interaction use case.
+ */
 public class GeneInteractionOutputData {
 
     private final List<InteractionInfo> interactions;
     private final String message;
     private final boolean dataChanged;
 
+    /**
+     * Creates output data from a list of gene interaction entities.
+     *
+     * @param interactions the gene interactions to convert into output snapshots
+     * @param message the status message to display
+     * @param dataChanged whether the stored interaction data changed
+     */
     public GeneInteractionOutputData(
             List<GeneInteraction> interactions,
             String message,
@@ -39,6 +48,9 @@ public class GeneInteractionOutputData {
         return dataChanged;
     }
 
+    /**
+     * Immutable view data for a single gene interaction.
+     */
     public static class InteractionInfo {
 
         private final String id;
@@ -50,6 +62,11 @@ public class GeneInteractionOutputData {
         private final boolean directed;
         private final String description;
 
+        /**
+         * Creates an interaction snapshot from a gene interaction entity.
+         *
+         * @param interaction the gene interaction entity to copy fields from
+         */
         public InteractionInfo(GeneInteraction interaction) {
             this.id = interaction.getId();
 

@@ -28,10 +28,22 @@ import view.SearchPaperView;
  */
 public class SearchPaperApp {
 
+    /**
+     * Creates a search-paper view backed by a fresh in-memory library for a demo user.
+     *
+     * @return the configured search-paper view
+     */
     public static SearchPaperView createSearchPaperUseCaseView() {
         return createSearchPaperUseCaseView(new InMemoryPaperLibraryDataAccess(), "demo-user");
     }
 
+    /**
+     * Creates a search-paper view wired to arXiv, PubMed, and the specified paper library.
+     *
+     * @param libraries the data access object used to save papers to the user's library
+     * @param userId the identifier of the active user
+     * @return the configured search-paper view
+     */
     public static SearchPaperView createSearchPaperUseCaseView(
             SavePaperDataAccessInterface libraries, String userId) {
         SearchPaperViewModel viewModel = new SearchPaperViewModel();
@@ -61,6 +73,11 @@ public class SearchPaperApp {
         });
     }
 
+    /**
+     * Launches the standalone paper search application window.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         FontScaleManager.configureNativeMenuBar("Paper Search");
 

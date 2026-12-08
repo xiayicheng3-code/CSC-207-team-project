@@ -15,11 +15,20 @@ public class PdfLibrary {
     private final Map<String, PdfFile> pdfs;        // pdf id -> PDF
     private final Map<String, String> pdfByPaperUrl; // paper url -> pdf id
 
+    /**
+     * Creates an empty PDF library.
+     */
     public PdfLibrary() {
         this.pdfs = new LinkedHashMap<>();
         this.pdfByPaperUrl = new HashMap<>();
     }
 
+    /**
+     * Adds a PDF file to this library if its identifier is not already present.
+     *
+     * @param pdf the PDF file to add
+     * @return {@code true} if the PDF was added, {@code false} if a PDF with the same ID already exists
+     */
     public boolean addPdf(PdfFile pdf) {
         if (pdfs.containsKey(pdf.getId())) {
             return false;
@@ -39,10 +48,22 @@ public class PdfLibrary {
         return true;
     }
 
+    /**
+     * Checks whether this library contains a PDF with the given identifier.
+     *
+     * @param pdfId the PDF identifier to look up
+     * @return {@code true} if the PDF is stored in this library, {@code false} otherwise
+     */
     public boolean containsPdf(String pdfId) {
         return pdfs.containsKey(pdfId);
     }
 
+    /**
+     * Retrieves the PDF file with the given identifier.
+     *
+     * @param pdfId the PDF identifier to look up
+     * @return the matching {@link PdfFile}, or {@code null} if not found
+     */
     public PdfFile getPdf(String pdfId) {
         return pdfs.get(pdfId);
     }
@@ -64,6 +85,12 @@ public class PdfLibrary {
         return true;
     }
 
+    /**
+     * Checks whether the specified paper URL has an attached PDF.
+     *
+     * @param paperUrl the paper URL to check
+     * @return {@code true} if a PDF is attached to {@code paperUrl}, {@code false} otherwise
+     */
     public boolean hasPdfForPaper(String paperUrl) {
         return pdfByPaperUrl.containsKey(paperUrl);
     }

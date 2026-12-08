@@ -24,6 +24,12 @@ public class LoginView extends JPanel implements LoginViewModelListener {
     private final JButton signup = new JButton("Create an account");
     private LoginController controller;
 
+    /**
+     * Creates the login view bound to the given view model and signup navigation callback.
+     *
+     * @param model the view model holding login form state and validation errors
+     * @param openSignup callback invoked when the user chooses to open the signup view
+     */
     public LoginView(LoginViewModel model, Runnable openSignup) {
         this.model = model;
         model.addListener(this);

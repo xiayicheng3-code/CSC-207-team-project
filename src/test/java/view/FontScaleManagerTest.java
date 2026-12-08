@@ -1,5 +1,9 @@
 package view;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import interface_adapter.comments.CommentsController;
 import interface_adapter.comments.CommentsState;
 import interface_adapter.comments.CommentsViewModel;
@@ -20,15 +24,11 @@ import javax.swing.JTextArea;
 import javax.swing.ListCellRenderer;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 class FontScaleManagerTest {
 
     @Test
     void increaseDecreaseAndResetScaleEntireComponentTreeWithoutDrift() {
-        JPanel root = new JPanel();
+        final JPanel root = new JPanel();
         JLabel header = new JLabel("Header");
         header.setFont(new Font("SansSerif", Font.BOLD, 20));
 
@@ -126,7 +126,7 @@ class FontScaleManagerTest {
             JTable tableFirst = createdFirst.getResultsTable();
             assertEquals(20f, titleFirst.getFont().getSize2D(), 0.05f);
             assertEquals(28, tableFirst.getRowHeight());
-            float sourceBaseSize = sourceFirst.getFont().getSize2D();
+            final float sourceBaseSize = sourceFirst.getFont().getSize2D();
 
             manager.setScale(1.5, createdFirst);
             assertEquals(30f, titleFirst.getFont().getSize2D(), 0.05f);
@@ -178,7 +178,7 @@ class FontScaleManagerTest {
                     (JList<CommentsState.Entry>) findByName(baselineView, "comments.list");
             JTextArea baselineEditor = (JTextArea) findByName(baselineView, "comments.text");
             float baseListSize = baselineList.getFont().getSize2D();
-            float baseEditorSize = baselineEditor.getFont().getSize2D();
+            final float baseEditorSize = baselineEditor.getFont().getSize2D();
 
             // Zoom to 150% first, then create CommentsView (as happens when opening Comments while zoomed).
             manager.setScale(1.5, new JPanel());

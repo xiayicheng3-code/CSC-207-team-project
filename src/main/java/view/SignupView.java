@@ -25,6 +25,11 @@ public class SignupView extends JPanel implements SignupViewModelListener {
     private final JButton login = new JButton("Back to login");
     private SignupController controller;
 
+    /**
+     * Creates the account signup view bound to the given view model.
+     *
+     * @param model the view model holding signup form state and validation errors
+     */
     public SignupView(SignupViewModel model) {
         this.model = model;
         model.addListener(this);

@@ -6,7 +6,15 @@ import java.util.Set;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+/**
+ * Standalone entry point that launches the personal paper library demo with sample genes.
+ */
 public class PersonalLibraryDemo {
+    /**
+     * Launches the personal paper library demo window on the Swing event dispatch thread.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             // Demo fixtures; the integrated app should share the gene management collection.

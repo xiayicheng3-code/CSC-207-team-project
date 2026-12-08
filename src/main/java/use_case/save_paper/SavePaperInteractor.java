@@ -2,11 +2,21 @@ package use_case.save_paper;
 
 import entity.PaperLibrary;
 
+/**
+ * Interactor for saving a paper URL to a user's paper library.
+ */
 public class SavePaperInteractor implements SavePaperInputBoundary {
     private final SavePaperDataAccessInterface dataAccess;
     private final SavePaperOutputBoundary outputBoundary;
     private final String userId;
 
+    /**
+     * Creates a save paper interactor for the specified user.
+     *
+     * @param dataAccess the data access interface for paper libraries
+     * @param outputBoundary the output boundary for presenting save results
+     * @param userId the identifier of the current user
+     */
     public SavePaperInteractor(SavePaperDataAccessInterface dataAccess,
                                SavePaperOutputBoundary outputBoundary,
                                String userId) {

@@ -29,6 +29,11 @@ public class ViewPapersByGeneView extends JPanel implements ViewPapersByGeneView
     private Consumer<String> selectionListener = url -> {
     };
 
+    /**
+     * Creates the panel for searching saved papers by gene name.
+     *
+     * @param model the view model holding matching paper URLs and status messages
+     */
     public ViewPapersByGeneView(ViewPapersByGeneViewModel model) {
         super(new BorderLayout(8, 8));
         this.model = model;
@@ -48,6 +53,11 @@ public class ViewPapersByGeneView extends JPanel implements ViewPapersByGeneView
         stateChanged();
     }
 
+    /**
+     * Sets the controller used to execute gene-based paper searches and enables the search button.
+     *
+     * @param controller the controller handling gene search requests
+     */
     public void setController(ViewPapersByGeneController controller) {
         this.controller = controller;
         search.setEnabled(true);
@@ -60,6 +70,9 @@ public class ViewPapersByGeneView extends JPanel implements ViewPapersByGeneView
         }
     }
 
+    /**
+     * Re-runs the last gene search if a search has already been performed.
+     */
     public void refreshResults() {
         if (searched) {
             search();
@@ -74,6 +87,9 @@ public class ViewPapersByGeneView extends JPanel implements ViewPapersByGeneView
         return results.getSelectedValue();
     }
 
+    /**
+     * Clears any currently selected paper in the search results list.
+     */
     public void clearSelection() {
         results.clearSelection();
     }

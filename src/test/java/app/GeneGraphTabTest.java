@@ -1,5 +1,9 @@
 package app;
 
+import static app.SwingTestComponents.find;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import data_access.GeneDataAccessObject;
 import data_access.GeneInteractionDataAccessObject;
 import data_access.InMemoryGeneGraphCache;
@@ -20,10 +24,6 @@ import use_case.gene.GeneInteractionInteractor;
 import use_case.gene.GeneInteractor;
 import view.GeneManagementView;
 
-import static app.SwingTestComponents.find;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
 class GeneGraphTabTest {
     @Test
     void showsSavedRelationshipsAndUpdatesWhenGeneManagementChanges() throws Exception {
@@ -37,14 +37,14 @@ class GeneGraphTabTest {
             interactions.save(new GeneInteraction("initial", beta, alpha, "inhibits", true, ""));
 
             GeneManagementBuilder builder = new GeneManagementBuilder(genes, interactions, id -> false);
-            GeneManagementView management = builder.build();
+            final GeneManagementView management = builder.build();
             TeamGeneGraphDataAccessObject source = new TeamGeneGraphDataAccessObject(
                     user -> genes.getAllGenes(), user -> interactions.getAllInteractions());
             GeneGraphTab graph = new GeneGraphTab(builder, source, new InMemoryGeneGraphCache(), "Demo");
             GeneInteractionController relationships = new GeneInteractionController(new GeneInteractionInteractor(
                     genes, interactions, new GeneInteractionFactory(),
                     new GeneInteractionPresenter(builder.getInteractionViewModel())));
-            GeneController geneController = new GeneController(new GeneInteractor(genes, interactions,
+            final GeneController geneController = new GeneController(new GeneInteractor(genes, interactions,
                     id -> false, new GeneFactory(), new GenePresenter(builder.getGeneViewModel())));
             JList<?> rows = find(graph, JList.class, list -> "graph.relationships".equals(list.getName()));
             assertNotNull(rows);

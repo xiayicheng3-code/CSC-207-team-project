@@ -7,6 +7,11 @@ public class LoginOutputData {
 
     private final String username;
 
+    /**
+     * Creates login output data for the authenticated user.
+     *
+     * @param username the authenticated username
+     */
     public LoginOutputData(String username) {
         this.username = username;
     }

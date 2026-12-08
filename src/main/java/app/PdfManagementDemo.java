@@ -3,7 +3,6 @@ package app;
 import data_access.InMemoryPaperLibraryDataAccess;
 import data_access.InMemoryPdfLibraryDataAccess;
 import entity.PaperLibrary;
-
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
@@ -15,6 +14,11 @@ public class PdfManagementDemo {
 
     private static final String USER_ID = "demo-user";
 
+    /**
+     * Launches the standalone PDF management demo window with sample saved papers.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

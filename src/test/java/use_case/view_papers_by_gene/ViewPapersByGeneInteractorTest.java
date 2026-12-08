@@ -1,5 +1,10 @@
 package use_case.view_papers_by_gene;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import data_access.GeneDataAccessObject;
 import data_access.InMemoryPaperLibraryDataAccess;
 import entity.Gene;
@@ -10,18 +15,13 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 class ViewPapersByGeneInteractorTest {
     @Test
     void searchesTagsByNameAndOnlyReturnsCurrentUsersSavedPapers() {
         GeneDataAccessObject genes = new GeneDataAccessObject();
         Gene gene = new Gene("BRCA1", Set.of());
         genes.save(gene);
-        InMemoryPaperLibraryDataAccess libraries = new InMemoryPaperLibraryDataAccess();
+        final InMemoryPaperLibraryDataAccess libraries = new InMemoryPaperLibraryDataAccess();
         PaperLibrary mine = new PaperLibrary();
         mine.savePaper("https://example.com/tagged");
         mine.savePaper("https://example.com/untagged");
@@ -71,7 +71,7 @@ class ViewPapersByGeneInteractorTest {
         Gene second = new Gene("another", Set.of("shared"));
         genes.save(first);
         genes.save(second);
-        InMemoryPaperLibraryDataAccess libraries = new InMemoryPaperLibraryDataAccess();
+        final InMemoryPaperLibraryDataAccess libraries = new InMemoryPaperLibraryDataAccess();
         PaperLibrary library = new PaperLibrary();
         library.savePaper("both-tags");
         library.savePaper("second-tag");
@@ -100,7 +100,7 @@ class ViewPapersByGeneInteractorTest {
     void recordsMatchingPapersWithoutRealPresenter() {
         GeneDataAccessObject genes = new GeneDataAccessObject();
         genes.save(new Gene("g1", "BRCA1", Set.of("Brca1-mouse")));
-        InMemoryPaperLibraryDataAccess libraries = new InMemoryPaperLibraryDataAccess();
+        final InMemoryPaperLibraryDataAccess libraries = new InMemoryPaperLibraryDataAccess();
         PaperLibrary library = new PaperLibrary();
         library.savePaper("tagged");
         library.savePaper("untagged");

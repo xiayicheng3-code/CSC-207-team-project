@@ -1,5 +1,11 @@
 package view;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import app.CommentsModule;
 import data_access.FileCommentDataAccessObject;
 import entity.CommentVisibility;
@@ -18,12 +24,6 @@ import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CommentsViewTest {
     @TempDir
@@ -168,7 +168,7 @@ class CommentsViewTest {
     }
 
     @Test
-    void aStaleWindowCannotSaveAPrivateDraftUnderTheNextAccount() throws Exception {
+    void staleWindowCannotSavePrivateDraftUnderNextAccount() throws Exception {
         setup();
         write("Private to Alice.");
         user.set("Bob");

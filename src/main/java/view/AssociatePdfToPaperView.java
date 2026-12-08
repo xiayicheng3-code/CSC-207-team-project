@@ -44,6 +44,13 @@ public class AssociatePdfToPaperView extends JPanel implements AssociatePdfToPap
     private final Supplier<List<PdfFile>> loadPdfs;
     private Function<String, String> pdfIdForPaper = paperUrl -> null;
 
+    /**
+     * Creates the view for attaching uploaded PDFs to saved papers and opening attached PDFs.
+     *
+     * @param viewModel the view model providing attachment operation feedback
+     * @param loadSavedUrls supplier returning the current user's saved paper URLs
+     * @param loadPdfs supplier returning the current user's uploaded PDFs
+     */
     public AssociatePdfToPaperView(AssociatePdfToPaperViewModel viewModel,
                                    Supplier<List<String>> loadSavedUrls,
                                    Supplier<List<PdfFile>> loadPdfs) {
@@ -141,6 +148,9 @@ public class AssociatePdfToPaperView extends JPanel implements AssociatePdfToPap
         JOptionPane.showMessageDialog(this, viewModel.getState().getMessage());
     }
 
+    /**
+     * Reloads the saved papers and uploaded PDFs lists and updates the open button state.
+     */
     public void refreshLists() {
         papers.clear();
         loadSavedUrls.get().forEach(papers::addElement);
