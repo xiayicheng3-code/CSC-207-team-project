@@ -12,6 +12,7 @@ public class ViewPapersByGenePresenter implements ViewPapersByGeneOutputBoundary
     @Override
     public void prepareSuccessView(ViewPapersByGeneOutputData output) {
         model.getState().setSavedUrls(output.getSavedUrls());
+        model.getState().setPaperTitles(output.getPaperTitles());
         model.getState().setMessage(output.getSavedUrls().isEmpty()
                 ? "No saved papers found for this gene." : "Matching papers: " + output.getSavedUrls().size());
         model.notifyStateChanged();

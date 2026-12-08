@@ -38,6 +38,18 @@ public class OrganizePaperView extends JPanel implements OrganizePaperViewModelL
         setLayout(new BorderLayout(8, 8));
         add(new JLabel("Select a saved paper and one or more existing genes."), BorderLayout.NORTH);
         paperList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        paperList.setCellRenderer(new javax.swing.DefaultListCellRenderer() {
+            @Override
+            public java.awt.Component getListCellRendererComponent(JList<?> list, Object value,
+                    int index, boolean selected, boolean focused) {
+                final JLabel label = (JLabel) super.getListCellRendererComponent(
+                        list, value, index, selected, focused);
+                final String url = (String) value;
+                label.setText(viewModel.getState().getPaperTitle(url));
+                label.setToolTipText(url);
+                return label;
+            }
+        });
         genePanel.setLayout(new BoxLayout(genePanel, BoxLayout.Y_AXIS));
         final JPanel lists = new JPanel(new GridLayout(1, 2, 8, 0));
         lists.add(new JScrollPane(paperList));

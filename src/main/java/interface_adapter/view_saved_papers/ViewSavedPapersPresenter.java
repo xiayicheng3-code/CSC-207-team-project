@@ -14,6 +14,7 @@ public class ViewSavedPapersPresenter implements ViewSavedPapersOutputBoundary {
     public void prepareSuccessView(ViewSavedPapersOutputData outputData) {
         final ViewSavedPapersState state = viewModel.getState();
         state.setSavedUrls(outputData.getSavedUrls());
+        state.setPaperTitles(outputData.getPaperTitles());
         state.setMessage(outputData.getSavedUrls().isEmpty() ? "No saved papers yet." : "");
         viewModel.notifyStateChanged();
     }

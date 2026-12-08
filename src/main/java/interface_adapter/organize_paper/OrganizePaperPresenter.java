@@ -29,6 +29,7 @@ public class OrganizePaperPresenter implements OrganizePaperOutputBoundary {
     private void updateState(OrganizePaperOutputData data, String message) {
         final OrganizePaperState state = viewModel.getState();
         state.setPaperTags(data.getPaperTags());
+        state.setPaperTitles(data.getPaperTitles());
         state.setGeneNames(data.getGeneNames());
         state.setMessage(message);
         viewModel.notifyStateChanged();

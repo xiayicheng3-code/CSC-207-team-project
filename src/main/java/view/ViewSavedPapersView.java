@@ -257,7 +257,7 @@ public class ViewSavedPapersView extends JPanel implements ViewSavedPapersViewMo
         public Component getListCellRendererComponent(JList<? extends String> list, String url,
                                                       int index, boolean selected, boolean focused) {
             final String pdfName = pdfNameForPaper.apply(url);
-            paperLabel.setText(" " + url);
+            paperLabel.setText(" " + viewModel.getState().getPaperTitle(url));
             pdfLabel.setText(pdfName == null ? "\u2014" : pdfName);
             setBackground(selected ? list.getSelectionBackground() : list.getBackground());
             paperLabel.setForeground(selected ? list.getSelectionForeground() : list.getForeground());

@@ -18,6 +18,6 @@ public class ViewSavedPapersInteractor implements ViewSavedPapersInputBoundary {
     @Override
     public void execute() {
         final PaperLibrary library = dataAccess.loadLibrary(userId);
-        outputBoundary.prepareSuccessView(new ViewSavedPapersOutputData(library.getSavedUrls()));
+        outputBoundary.prepareSuccessView(new ViewSavedPapersOutputData(library.getSavedUrls(), library.getPaperTitles()));
     }
 }

@@ -164,7 +164,7 @@ public class SearchPaperView extends JPanel implements PropertyChangeListener {
             return;
         }
         try {
-            saveController.execute(paper.getLink());
+            saveController.execute(paper.getLink(), paper.getTitle());
         } catch (RuntimeException exception) {
             showSaveMessage("Save failed. Please try again.");
         }

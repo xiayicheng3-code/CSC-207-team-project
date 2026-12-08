@@ -7,6 +7,10 @@ public class OrganizePaperState {
     private Map<String, List<String>> paperTags = Map.of();
     private Map<String, String> geneNames = Map.of();
     private String message = "";
+    private Map<String, String> paperTitles = Map.of();
+
+    public String getPaperTitle(String url) { return paperTitles.getOrDefault(url, url); }
+    public void setPaperTitles(Map<String, String> titles) { paperTitles = Map.copyOf(titles); }
 
     public Map<String, List<String>> getPaperTags() {
         return paperTags;

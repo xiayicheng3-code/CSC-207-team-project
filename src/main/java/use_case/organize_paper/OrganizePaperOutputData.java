@@ -9,9 +9,18 @@ import java.util.Map;
 public class OrganizePaperOutputData {
     private final Map<String, List<String>> paperTags;
     private final Map<String, String> geneNames;
+    private final Map<String, String> paperTitles;
+
+    public Map<String, String> getPaperTitles() { return paperTitles; }
 
     public OrganizePaperOutputData(Map<String, List<String>> paperTags,
                                    Map<String, String> geneNames) {
+        this(paperTags, geneNames, Map.of());
+    }
+
+    public OrganizePaperOutputData(Map<String, List<String>> paperTags,
+                                   Map<String, String> geneNames, Map<String, String> paperTitles) {
+        this.paperTitles = Map.copyOf(paperTitles);
         final Map<String, List<String>> tags = new LinkedHashMap<>();
         paperTags.forEach((url, ids) -> tags.put(url, List.copyOf(ids)));
         this.paperTags = Collections.unmodifiableMap(tags);

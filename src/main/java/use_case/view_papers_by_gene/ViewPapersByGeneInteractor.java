@@ -37,6 +37,6 @@ public class ViewPapersByGeneInteractor implements ViewPapersByGeneInputBoundary
         final List<String> urls = library.getSavedUrls().stream()
                 .filter(url -> library.getGeneTags(url).stream().anyMatch(ids::contains))
                 .collect(Collectors.toList());
-        presenter.prepareSuccessView(new ViewPapersByGeneOutputData(urls));
+        presenter.prepareSuccessView(new ViewPapersByGeneOutputData(urls, library.getPaperTitles()));
     }
 }

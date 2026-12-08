@@ -11,7 +11,11 @@ public class SavePaperController {
     }
 
     public void execute(String url){
-        final SavePaperInputData inputData = new SavePaperInputData(url);
+        execute(url, null);
+    }
+
+    public void execute(String url, String title) {
+        final SavePaperInputData inputData = new SavePaperInputData(url, title);
         savePaperUseCaseInteractor.execute(inputData);
     }
 }

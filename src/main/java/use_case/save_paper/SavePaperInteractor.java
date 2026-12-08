@@ -24,7 +24,7 @@ public class SavePaperInteractor implements SavePaperInputBoundary {
         }
 
         PaperLibrary library = dataAccess.loadLibrary(userId);
-        boolean saved = library.savePaper(url);
+        boolean saved = library.savePaper(url, inputData.getTitle());
         if (saved) {
             dataAccess.saveLibrary(userId, library);
             outputBoundary.prepareSuccessView();

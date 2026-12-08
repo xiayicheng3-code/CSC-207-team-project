@@ -4,6 +4,7 @@ import data_access.FileCommentDataAccessObject;
 import data_access.FileUserDataAccessObject;
 import data_access.InMemoryPaperLibraryDataAccess;
 import data_access.InMemoryPdfLibraryDataAccess;
+import data_access.PdfLibraryDataAccess;
 import data_access.Pbkdf2PasswordService;
 import java.nio.file.Path;
 
@@ -15,7 +16,11 @@ public final class TeamIntegrationMain {
 
     static AccountAppBuilder createWorkspace(Path directory) {
         FileUserDataAccessObject users = new FileUserDataAccessObject(directory.resolve("accounts.properties"));
-        SignedInWorkspace workspace = createWorkspace(directory, new InMemoryPaperLibraryDataAccess());
+        data_access.FilePaperLibraryDataAccess papers =
+                new data_access.FilePaperLibraryDataAccess(directory.resolve("papers"));
+        data_access.FilePdfLibraryDataAccess pdfs =
+                new data_access.FilePdfLibraryDataAccess(directory.resolve("pdfs"), papers);
+        SignedInWorkspace workspace = createWorkspace(directory, papers, pdfs);
         Path commentsFile = Path.of(System.getProperty("csc207.comments.file", directory.resolve("comments.json").toString()));
         workspace.connectComments(new FileCommentDataAccessObject(commentsFile), users::getCurrentUsername);
         return new AccountAppBuilder(users, new Pbkdf2PasswordService(), workspace, workspace::sessionChanged);
@@ -26,7 +31,7 @@ public final class TeamIntegrationMain {
     }
 
     static SignedInWorkspace createWorkspace(Path directory, InMemoryPaperLibraryDataAccess papers,
-                                            InMemoryPdfLibraryDataAccess pdfs) {
+                                            PdfLibraryDataAccess pdfs) {
         return new SignedInWorkspace(directory, papers, pdfs);
     }
 }

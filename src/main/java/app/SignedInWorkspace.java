@@ -1,7 +1,7 @@
 package app;
 
 import data_access.InMemoryPaperLibraryDataAccess;
-import data_access.InMemoryPdfLibraryDataAccess;
+import data_access.PdfLibraryDataAccess;
 import entity.PaperLibrary;
 import use_case.comments.CommentDataAccessInterface;
 import use_case.comments.CurrentUserProvider;
@@ -16,11 +16,11 @@ import javax.swing.JTabbedPane;
 /** Mounts the team's tabs after login and removes them on logout. */
 final class SignedInWorkspace extends JPanel {
     private final InMemoryPaperLibraryDataAccess papers;
-    private final InMemoryPdfLibraryDataAccess pdfs;
+    private final PdfLibraryDataAccess pdfs;
     private final GeneWorkspace genes;
     private BiConsumer<SearchPaperView, String> connectPaperComments;
 
-    SignedInWorkspace(Path directory, InMemoryPaperLibraryDataAccess papers, InMemoryPdfLibraryDataAccess pdfs) {
+    SignedInWorkspace(Path directory, InMemoryPaperLibraryDataAccess papers, PdfLibraryDataAccess pdfs) {
         super(new BorderLayout());
         this.papers = papers;
         this.pdfs = pdfs;

@@ -72,6 +72,6 @@ public class OrganizePaperInteractor implements OrganizePaperInputBoundary {
         for (Gene gene : genes.getAllGenes()) {
             geneNames.put(gene.getId(), gene.getName());
         }
-        return new OrganizePaperOutputData(paperTags, geneNames);
+        return new OrganizePaperOutputData(paperTags, geneNames, library.getPaperTitles());
     }
 }

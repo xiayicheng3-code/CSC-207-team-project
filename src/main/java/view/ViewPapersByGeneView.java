@@ -27,6 +27,18 @@ public class ViewPapersByGeneView extends JPanel implements ViewPapersByGeneView
         header.add(search, BorderLayout.EAST);
         add(header, BorderLayout.NORTH);
         results.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        results.setCellRenderer(new javax.swing.DefaultListCellRenderer() {
+            @Override
+            public java.awt.Component getListCellRendererComponent(JList<?> list, Object value,
+                    int index, boolean selected, boolean focused) {
+                final JLabel label = (JLabel) super.getListCellRendererComponent(
+                        list, value, index, selected, focused);
+                final String url = (String) value;
+                label.setText(model.getState().getPaperTitle(url));
+                label.setToolTipText(url);
+                return label;
+            }
+        });
         add(new JScrollPane(results), BorderLayout.CENTER);
         add(message, BorderLayout.SOUTH);
         search.setEnabled(false);
