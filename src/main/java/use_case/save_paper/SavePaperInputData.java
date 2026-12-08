@@ -6,7 +6,7 @@ public class SavePaperInputData {
 
     public String getTitle() { return title; }
 
-    public SavePaperInputData(String url){
+    public SavePaperInputData(String url) {
         this(url, null);
     }
 

@@ -4,11 +4,13 @@ import data_access.FileCommentDataAccessObject;
 import data_access.FileUserDataAccessObject;
 import data_access.InMemoryPaperLibraryDataAccess;
 import data_access.InMemoryPdfLibraryDataAccess;
-import data_access.PdfLibraryDataAccess;
 import data_access.Pbkdf2PasswordService;
+import data_access.PdfLibraryDataAccess;
 import java.nio.file.Path;
 
-/** Connects login and logout to the team's workspace. */
+/**
+ * Connects login and logout to the team's workspace.
+ */
 public final class TeamIntegrationMain {
     public static void main(String[] args) {
         Main.main(args);

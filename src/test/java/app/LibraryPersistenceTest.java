@@ -94,6 +94,16 @@ class LibraryPersistenceTest {
     }
 
     private void login(JPanel root, String username, String password) throws Exception {
+        // The screen can change before the previous login worker re-enables its controls.
+        long readyDeadline = System.nanoTime() + 20_000_000_000L;
+        boolean[] ready = {false};
+        while (System.nanoTime() < readyDeadline) {
+            SwingUtilities.invokeAndWait(() -> ready[0] = find(root, JButton.class,
+                    c -> "login.submit".equals(c.getName())).isEnabled());
+            if (ready[0]) { break; }
+            Thread.sleep(20);
+        }
+        assertTrue(ready[0], "Login controls did not become ready");
         SwingUtilities.invokeAndWait(() -> {
             find(root, JTextField.class, c -> "login.username".equals(c.getName())).setText(username);
             find(root, JPasswordField.class, c -> "login.password".equals(c.getName())).setText(password);
